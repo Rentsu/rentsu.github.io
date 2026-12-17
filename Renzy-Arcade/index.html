@@ -1,139 +1,349 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d0f12">
-  <meta name="description" content="Renzy Arcade brings ten offline puzzle, strategy and arcade games together in one Android app. First release planned for December 20, 2026.">
-  <meta property="og:title" content="Renzy Arcade — Ten games. One arcade.">
-  <meta property="og:description" content="An open-source, offline arcade for Android. Explore all ten games.">
-  <meta property="og:image" content="https://rentsu.github.io/Renzy-Arcade/assets/logo.webp">
-  <meta property="og:url" content="https://rentsu.github.io/Renzy-Arcade/">
-  <link rel="icon" href="assets/logo.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css">
-  <title>Renzy Arcade — Ten games. One arcade.</title>
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header">
-    <div class="nav shell">
-      <a class="brand" href="#main"><img src="assets/logo.webp" alt="" width="42" height="42"><span>Renzy<span class="brand-accent"> Arcade</span></span></a>
-      <button type="button" class="menu-toggle" aria-controls="nav-links" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
-      <nav id="nav-links" aria-label="Main navigation">
-        <a href="#games">Games</a><a href="#features">Features</a><a href="#download">Download</a>
-        <a class="nav-source" href="https://github.com/Rentsu/Renzy-Arcade">GitHub <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div class="release-line"><span class="dot"></span> First release planned · Dec 20, 2026</div>
-        <h1 id="hero-title">Ten games.<br><em>One arcade.</em></h1>
-        <p class="hero-description">Classic puzzles, smart strategy and fast-paced arcade challenges. A whole playroom in one offline Android app.</p>
-        <div class="actions"><a class="button primary" href="#games">Explore games <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://github.com/Rentsu/Renzy-Arcade/releases">View releases <span aria-hidden="true">↗</span></a></div>
-        <div class="hero-meta"><span>Android 8.0+</span><span>Offline gameplay</span><span>Open source</span></div>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d0f12">
+    <meta
+      name="description"
+      content="Renzy Arcade brings ten offline puzzle, strategy and arcade games together in one Android app. First release planned for December 20, 2026."
+    >
+    <meta property="og:title" content="Renzy Arcade — Ten games. One arcade.">
+    <meta
+      property="og:description"
+      content="An open-source, offline arcade for Android. Explore all ten games."
+    >
+    <meta property="og:image" content="https://rentsu.github.io/Renzy-Arcade/assets/logo.webp">
+    <meta property="og:url" content="https://rentsu.github.io/Renzy-Arcade/">
+    <link rel="icon" href="assets/logo.webp" type="image/webp">
+    <link rel="stylesheet" href="style.css">
+    <title>Renzy Arcade — Ten games. One arcade.</title>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="nav shell">
+        <a class="brand" href="#main">
+          <img src="assets/logo.webp" alt="" width="42" height="42">
+          <span>Renzy<span class="brand-accent"> Arcade</span></span>
+        </a>
+        <button type="button" class="menu-toggle" aria-controls="nav-links" aria-expanded="false">
+          Menu <span aria-hidden="true">☰</span>
+        </button>
+        <nav id="nav-links" aria-label="Main navigation">
+          <a href="#games">Games</a>
+          <a href="#features">Features</a>
+          <a href="#download">Download</a>
+          <a class="nav-source" href="https://github.com/Rentsu/Renzy-Arcade">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
       </div>
-      <figure class="hero-art">
-        <div class="art-grid" aria-hidden="true"></div>
-        <img class="hero-banner hero-banner-top" src="assets/chess.webp" alt="" width="800" height="400">
-        <img class="hero-banner hero-banner-bottom" src="assets/2048.webp" alt="" width="800" height="400">
-        <div class="device">
-          <img src="assets/playroom.webp" alt="Earlier Renzy Arcade Android playroom showing the progress panel and game cards." width="480" height="942" fetchpriority="high">
+    </header>
+    <main id="main">
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="release-line">
+            <span class="dot"></span>
+            First release planned · Dec 20, 2026
+          </div>
+          <h1 id="hero-title">Ten games.<br><em>One arcade.</em></h1>
+          <p class="hero-description">
+            Classic puzzles, smart strategy and fast-paced arcade challenges. A whole playroom in
+            one offline Android app.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#games">
+              Explore games <span aria-hidden="true">↓</span>
+            </a>
+            <a class="button secondary" href="https://github.com/Rentsu/Renzy-Arcade/releases">
+              View releases <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span>Android 8.0+</span>
+            <span>Offline gameplay</span>
+            <span>Open source</span>
+          </div>
         </div>
-        <img class="floating-logo" src="assets/logo.webp" alt="Renzy Arcade logo" width="512" height="512">
-        <figcaption>Actual pre-release Android interface · earlier build</figcaption>
-      </figure>
-    </section>
-    <section class="library section shell" id="games" aria-labelledby="games-title">
-      <div class="section-heading"><div><h2 id="games-title">Find your next game.</h2><p>Ten different ways to play.</p></div><span class="count" id="game-count" aria-live="polite">10 games</span></div>
-      <div class="filters" role="group" aria-label="Filter games">
-        <button type="button" data-filter="All" aria-pressed="true">All games</button>
-        <button type="button" data-filter="Puzzle" aria-pressed="false">Puzzle</button>
-        <button type="button" data-filter="Strategy" aria-pressed="false">Strategy</button>
-        <button type="button" data-filter="Action" aria-pressed="false">Arcade</button>
-        <button type="button" data-filter="Cards" aria-pressed="false">Cards</button>
-      </div>
-      <div class="game-grid">
-        <article class="game-card" data-category="Puzzle">
-          <div class="game-art"><img src="assets/2048.webp" alt="" loading="lazy" width="800" height="400"></div>
-          <div class="game-info"><span class="game-category">Puzzle</span><h3>2048</h3><p>Merge tiles and build your highest score.</p></div>
-        </article>
-        <article class="game-card" data-category="Strategy">
-          <div class="game-art"><img src="assets/chess.webp" alt="" loading="lazy" width="800" height="400"></div>
-          <div class="game-info"><span class="game-category">Strategy</span><h3>Chess</h3><p>Play locally or challenge the chess AI.</p></div>
-        </article>
-        <article class="game-card" data-category="Strategy">
-          <div class="game-art"><img src="assets/tictactoe.webp" alt="" loading="lazy" width="800" height="400"></div>
-          <div class="game-info"><span class="game-category">Strategy</span><h3>Tic Tac Toe</h3><p>Outthink your opponent with three in a row.</p></div>
-        </article>
-        <article class="game-card" data-category="Strategy">
-          <div class="game-art"><img src="assets/connect4.webp" alt="" loading="lazy" width="800" height="400"></div>
-          <div class="game-info"><span class="game-category">Strategy</span><h3>Connect 4</h3><p>Connect four discs before your opponent.</p></div>
-        </article>
-        <article class="game-card" data-category="Puzzle">
-          <div class="game-art"><img src="assets/mines.webp" alt="" loading="lazy" width="800" height="400"></div>
-          <div class="game-info"><span class="game-category">Puzzle</span><h3>Minesweeper</h3><p>Reveal the board with logic and deduction.</p></div>
-        </article>
-        <article class="game-card" data-category="Puzzle">
-          <div class="game-art"><img src="assets/sudoku.webp" alt="" loading="lazy" width="800" height="400"></div>
-          <div class="game-info"><span class="game-category">Puzzle</span><h3>Sudoku</h3><p>Complete the grid, one number at a time.</p></div>
-        </article>
-        <article class="game-card" data-category="Cards">
-          <div class="game-art"><img src="assets/solitaire.webp" alt="" loading="lazy" width="800" height="400"></div>
-          <div class="game-info"><span class="game-category">Cards</span><h3>Solitaire</h3><p>Arrange the deck in classic Klondike.</p></div>
-        </article>
-        <article class="game-card" data-category="Action">
-          <div class="game-art"><img src="assets/rush.webp" alt="" loading="lazy" width="800" height="400"></div>
-          <div class="game-info"><span class="game-category">Arcade</span><h3>Geometry Rush</h3><p>Jump, dodge and master your timing.</p></div>
-        </article>
-        <article class="game-card" data-category="Action">
-          <div class="game-art"><img src="assets/rhythm.webp" alt="" loading="lazy" width="800" height="400"></div>
-          <div class="game-info"><span class="game-category">Arcade</span><h3>Rhythm Rush</h3><p>Tap to the beat and chase your best run.</p></div>
-        </article>
-        <article class="game-card" data-category="Strategy">
-          <div class="game-art"><img src="assets/tower.webp" alt="" loading="lazy" width="800" height="360"></div>
-          <div class="game-info"><span class="game-category">Strategy</span><h3>Tower Defense</h3><p>Plan your defenses against waves of enemies.</p></div>
-        </article>
-      </div>
-    </section>
-    <section class="features section shell" id="features" aria-labelledby="features-title">
-      <div class="feature-preview">
-        <div class="preview-phones">
-          <figure><img src="assets/records.webp" alt="Earlier Records screen with game statistics and recent activity." width="480" height="942" loading="lazy"></figure>
-          <figure><img src="assets/profile.webp" alt="Earlier Profile screen showing XP and daily challenges." width="480" height="942" loading="lazy"></figure>
+        <figure class="hero-art">
+          <div class="art-grid" aria-hidden="true">
+          </div>
+          <img
+            class="hero-banner hero-banner-top"
+            src="assets/chess.webp"
+            alt=""
+            width="800"
+            height="400"
+          >
+          <img
+            class="hero-banner hero-banner-bottom"
+            src="assets/2048.webp"
+            alt=""
+            width="800"
+            height="400"
+          >
+          <div class="device">
+            <img
+              src="assets/playroom.webp"
+              alt="Earlier Renzy Arcade Android playroom showing the progress panel and game cards."
+              width="480"
+              height="942"
+              fetchpriority="high"
+            >
+          </div>
+          <img
+            class="floating-logo"
+            src="assets/logo.webp"
+            alt="Renzy Arcade logo"
+            width="512"
+            height="512"
+          >
+          <figcaption>Actual pre-release Android interface · earlier build</figcaption>
+        </figure>
+      </section>
+      <section class="library section shell" id="games" aria-labelledby="games-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="games-title">Find your next game.</h2>
+            <p>Ten different ways to play.</p>
+          </div>
+          <span class="count" id="game-count" aria-live="polite">10 games</span>
         </div>
-        <p class="preview-caption">Pre-release screenshots from an earlier build.</p>
-      </div>
-      <div class="feature-copy">
-        <h2 id="features-title">Your progress.<br><em>Your playroom.</em></h2>
-        <div class="feature-list">
-          <article><span class="feature-icon" aria-hidden="true">✦</span><div><h3>XP &amp; achievements</h3><p>Earn XP as you play, unlock milestones and track your growth.</p></div></article>
-          <article><span class="feature-icon" aria-hidden="true">✓</span><div><h3>Daily challenges</h3><p>Optional objectives without a penalty for taking a day off.</p></div></article>
-          <article><span class="feature-icon" aria-hidden="true">↗</span><div><h3>Local saves &amp; records</h3><p>Resume saved games and revisit your completed sessions.</p></div></article>
-          <article><span class="feature-icon" aria-hidden="true">⇄</span><div><h3>Portable progress backups</h3><p>Export and restore progress with a local .rab file.</p></div></article>
+        <div class="filters" role="group" aria-label="Filter games">
+          <button type="button" data-filter="All" aria-pressed="true">All games</button>
+          <button type="button" data-filter="Puzzle" aria-pressed="false">Puzzle</button>
+          <button type="button" data-filter="Strategy" aria-pressed="false">Strategy</button>
+          <button type="button" data-filter="Action" aria-pressed="false">Arcade</button>
+          <button type="button" data-filter="Cards" aria-pressed="false">Cards</button>
         </div>
-      </div>
-    </section>
-    <section id="download" class="section shell" aria-labelledby="download-title">
-      <div class="download-panel">
-        <div class="download-copy"><p class="version-label">Renzy Arcade v1.0</p><h2 id="download-title">Ready when<br><em>you are.</em></h2><p>The first public release is planned for December 20, 2026. APKs and source archives will be available on GitHub Releases once published.</p><a class="button primary" href="https://github.com/Rentsu/Renzy-Arcade/releases">GitHub Releases <span aria-hidden="true">↗</span></a></div>
-        <div class="release-details">
-          <h3>Release information</h3>
-          <dl><div><dt>Platform</dt><dd>Android 8.0+</dd></div><div><dt>Gameplay</dt><dd>Offline</dd></div><div><dt>Source</dt><dd>Java / Sketchware</dd></div><div><dt>License</dt><dd>AGPL-3.0-or-later</dd></div></dl>
-          <p>Final device and architecture compatibility will be listed with the published release.</p>
-          <a class="text-link" href="https://github.com/Rentsu/Renzy-Arcade/blob/main/docs/BUILD.md">Build from source <span aria-hidden="true">↗</span></a>
+        <div class="game-grid">
+          <article class="game-card" data-category="Puzzle">
+            <div class="game-art">
+              <img src="assets/2048.webp" alt="" loading="lazy" width="800" height="400">
+            </div>
+            <div class="game-info">
+              <span class="game-category">Puzzle</span>
+              <h3>2048</h3>
+              <p>Merge tiles and build your highest score.</p>
+            </div>
+          </article>
+          <article class="game-card" data-category="Strategy">
+            <div class="game-art">
+              <img src="assets/chess.webp" alt="" loading="lazy" width="800" height="400">
+            </div>
+            <div class="game-info">
+              <span class="game-category">Strategy</span>
+              <h3>Chess</h3>
+              <p>Play locally or challenge the chess AI.</p>
+            </div>
+          </article>
+          <article class="game-card" data-category="Strategy">
+            <div class="game-art">
+              <img src="assets/tictactoe.webp" alt="" loading="lazy" width="800" height="400">
+            </div>
+            <div class="game-info">
+              <span class="game-category">Strategy</span>
+              <h3>Tic Tac Toe</h3>
+              <p>Outthink your opponent with three in a row.</p>
+            </div>
+          </article>
+          <article class="game-card" data-category="Strategy">
+            <div class="game-art">
+              <img src="assets/connect4.webp" alt="" loading="lazy" width="800" height="400">
+            </div>
+            <div class="game-info">
+              <span class="game-category">Strategy</span>
+              <h3>Connect 4</h3>
+              <p>Connect four discs before your opponent.</p>
+            </div>
+          </article>
+          <article class="game-card" data-category="Puzzle">
+            <div class="game-art">
+              <img src="assets/mines.webp" alt="" loading="lazy" width="800" height="400">
+            </div>
+            <div class="game-info">
+              <span class="game-category">Puzzle</span>
+              <h3>Minesweeper</h3>
+              <p>Reveal the board with logic and deduction.</p>
+            </div>
+          </article>
+          <article class="game-card" data-category="Puzzle">
+            <div class="game-art">
+              <img src="assets/sudoku.webp" alt="" loading="lazy" width="800" height="400">
+            </div>
+            <div class="game-info">
+              <span class="game-category">Puzzle</span>
+              <h3>Sudoku</h3>
+              <p>Complete the grid, one number at a time.</p>
+            </div>
+          </article>
+          <article class="game-card" data-category="Cards">
+            <div class="game-art">
+              <img src="assets/solitaire.webp" alt="" loading="lazy" width="800" height="400">
+            </div>
+            <div class="game-info">
+              <span class="game-category">Cards</span>
+              <h3>Solitaire</h3>
+              <p>Arrange the deck in classic Klondike.</p>
+            </div>
+          </article>
+          <article class="game-card" data-category="Action">
+            <div class="game-art">
+              <img src="assets/rush.webp" alt="" loading="lazy" width="800" height="400">
+            </div>
+            <div class="game-info">
+              <span class="game-category">Arcade</span>
+              <h3>Geometry Rush</h3>
+              <p>Jump, dodge and master your timing.</p>
+            </div>
+          </article>
+          <article class="game-card" data-category="Action">
+            <div class="game-art">
+              <img src="assets/rhythm.webp" alt="" loading="lazy" width="800" height="400">
+            </div>
+            <div class="game-info">
+              <span class="game-category">Arcade</span>
+              <h3>Rhythm Rush</h3>
+              <p>Tap to the beat and chase your best run.</p>
+            </div>
+          </article>
+          <article class="game-card" data-category="Strategy">
+            <div class="game-art">
+              <img src="assets/tower.webp" alt="" loading="lazy" width="800" height="360">
+            </div>
+            <div class="game-info">
+              <span class="game-category">Strategy</span>
+              <h3>Tower Defense</h3>
+              <p>Plan your defenses against waves of enemies.</p>
+            </div>
+          </article>
         </div>
+      </section>
+      <section class="features section shell" id="features" aria-labelledby="features-title">
+        <div class="feature-preview">
+          <div class="preview-phones">
+            <figure>
+              <img
+                src="assets/records.webp"
+                alt="Earlier Records screen with game statistics and recent activity."
+                width="480"
+                height="942"
+                loading="lazy"
+              >
+            </figure>
+            <figure>
+              <img
+                src="assets/profile.webp"
+                alt="Earlier Profile screen showing XP and daily challenges."
+                width="480"
+                height="942"
+                loading="lazy"
+              >
+            </figure>
+          </div>
+          <p class="preview-caption">Pre-release screenshots from an earlier build.</p>
+        </div>
+        <div class="feature-copy">
+          <h2 id="features-title">Your progress.<br><em>Your playroom.</em></h2>
+          <div class="feature-list">
+            <article>
+              <span class="feature-icon" aria-hidden="true">✦</span>
+              <div>
+                <h3>XP &amp; achievements</h3>
+                <p>Earn XP as you play, unlock milestones and track your growth.</p>
+              </div>
+            </article>
+            <article>
+              <span class="feature-icon" aria-hidden="true">✓</span>
+              <div>
+                <h3>Daily challenges</h3>
+                <p>Optional objectives without a penalty for taking a day off.</p>
+              </div>
+            </article>
+            <article>
+              <span class="feature-icon" aria-hidden="true">↗</span>
+              <div>
+                <h3>Local saves &amp; records</h3>
+                <p>Resume saved games and revisit your completed sessions.</p>
+              </div>
+            </article>
+            <article>
+              <span class="feature-icon" aria-hidden="true">⇄</span>
+              <div>
+                <h3>Portable progress backups</h3>
+                <p>Export and restore progress with a local .rab file.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="download" class="section shell" aria-labelledby="download-title">
+        <div class="download-panel">
+          <div class="download-copy">
+            <p class="version-label">Renzy Arcade v1.0</p>
+            <h2 id="download-title">Ready when<br><em>you are.</em></h2>
+            <p>
+              The first public release is planned for December 20, 2026. APKs and source archives
+              will be available on GitHub Releases once published.
+            </p>
+            <a class="button primary" href="https://github.com/Rentsu/Renzy-Arcade/releases">
+              GitHub Releases <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="release-details">
+            <h3>Release information</h3>
+            <dl>
+              <div>
+                <dt>Platform</dt>
+                <dd>Android 8.0+</dd>
+              </div>
+              <div>
+                <dt>Gameplay</dt>
+                <dd>Offline</dd>
+              </div>
+              <div>
+                <dt>Source</dt>
+                <dd>Java / Sketchware</dd>
+              </div>
+              <div>
+                <dt>License</dt>
+                <dd>AGPL-3.0-or-later</dd>
+              </div>
+            </dl>
+            <p>
+              Final device and architecture compatibility will be listed with the published release.
+            </p>
+            <a
+              class="text-link"
+              href="https://github.com/Rentsu/Renzy-Arcade/blob/main/docs/BUILD.md"
+            >
+              Build from source <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <div>
+          <a class="brand" href="#main">
+            <img src="assets/logo.webp" alt="" width="36" height="36">
+            Renzy Arcade
+          </a>
+          <p>Keep the code simple, not the capabilities.</p>
+        </div>
+        <nav aria-label="Project links">
+          <a href="https://github.com/Rentsu/Renzy-Arcade">Source code</a>
+          <a href="https://github.com/Rentsu/Renzy-Arcade/blob/main/LICENSE">License</a>
+          <a href="https://github.com/Rentsu/Renzy-Arcade/blob/main/NOTICE.md">
+            Third-party notices
+          </a>
+          <a href="https://github.com/Rentsu/Renzy-Arcade/issues">Report an issue</a>
+        </nav>
+        <small>© 2026 Renzy Arcade · Open-source project by Rentsu.</small>
       </div>
-    </section>
-  </main>
-  <footer class="footer">
-    <div class="shell footer-inner">
-      <div><a class="brand" href="#main"><img src="assets/logo.webp" alt="" width="36" height="36">Renzy Arcade</a><p>Keep the code simple, not the capabilities.</p></div>
-      <nav aria-label="Project links"><a href="https://github.com/Rentsu/Renzy-Arcade">Source code</a><a href="https://github.com/Rentsu/Renzy-Arcade/blob/main/LICENSE">License</a><a href="https://github.com/Rentsu/Renzy-Arcade/blob/main/NOTICE.md">Third-party notices</a><a href="https://github.com/Rentsu/Renzy-Arcade/issues">Report an issue</a></nav>
-      <small>© 2026 Renzy Arcade · Open-source project by Rentsu.</small>
-    </div>
-  </footer>
-</body>
+    </footer>
+  </body>
 </html>
