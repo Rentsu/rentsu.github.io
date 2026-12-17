@@ -4,49 +4,77 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0d0f12">
-    <meta name="description" content="Explore open-source projects by Rentsu.">
-    <link rel="icon" href="Renzy-Arcade/assets/logo.webp" type="image/webp">
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Public software projects by Rentsu.">
+    <link rel="stylesheet" href="style.css?v=3">
     <title>Rentsu — Projects</title>
   </head>
   <body>
+    <a class="skip" href="#projects">Skip to projects</a>
     <header class="header">
       <div class="shell navigation">
         <a class="brand" href="./">Rentsu</a>
-        <a class="github" href="https://github.com/Rentsu">GitHub ↗</a>
+        <nav aria-label="External links">
+          <a class="github" href="https://github.com/Rentsu">GitHub ↗</a>
+        </nav>
       </div>
     </header>
-    <main class="shell">
-      <h1>Projects</h1>
-      <article class="project">
-        <a class="project-visual" href="Renzy-Arcade/">
-          <img
-            src="Renzy-Arcade/assets/chess.webp"
-            alt="Renzy Arcade — Chess"
-            width="800"
-            height="400"
-          >
+    <main class="shell" id="projects">
+      <div class="section-heading">
+        <h1>Projects</h1>
+        <a class="text-link" href="https://github.com/Rentsu?tab=repositories">
+          View repositories ↗
         </a>
-        <div class="project-info">
-          <div class="project-heading">
-            <img src="Renzy-Arcade/assets/logo.webp" alt="" width="54" height="54">
-            <div>
-              <h2>Renzy Arcade</h2>
-              <span>Android · Open source</span>
+      </div>
+      <ul class="project-list" aria-label="Public projects">
+        <li>
+          <article class="project">
+            <div class="project-info">
+              <div class="project-heading">
+                <img src="Renzy-Arcade/assets/logo.webp" alt="" width="48" height="48">
+                <div>
+                  <h2><a href="Renzy-Arcade/">Renzy Arcade</a></h2>
+                  <span class="project-type">Android · Java · Sketchware</span>
+                </div>
+              </div>
+              <p>
+                Ten offline puzzle, strategy and arcade games with achievements,
+                game records and portable progress backups.
+              </p>
             </div>
-          </div>
-          <p>
-            Ten offline puzzle, strategy and arcade games in one Android app.
-          </p>
-          <div class="actions">
-            <a class="primary" href="Renzy-Arcade/">View project →</a>
-            <a class="secondary" href="https://github.com/Rentsu/Renzy-Arcade">
-              Source code ↗
-            </a>
-          </div>
-        </div>
-      </article>
+            <div class="actions">
+              <a class="primary" href="Renzy-Arcade/">Project website →</a>
+              <a class="secondary" href="https://github.com/Rentsu/Renzy-Arcade">
+                Source code ↗
+              </a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="project">
+            <div class="project-info">
+              <div class="project-heading">
+                <div>
+                  <h2>Rentsu Website</h2>
+                  <span class="project-type">Web · HTML · CSS · JavaScript</span>
+                </div>
+              </div>
+              <p>
+                The GitHub Pages website for my public projects, documentation
+                and release information.
+              </p>
+            </div>
+            <div class="actions">
+              <a class="secondary" href="https://github.com/Rentsu/rentsu.github.io">
+                Source code ↗
+              </a>
+            </div>
+          </article>
+        </li>
+      </ul>
     </main>
-    <footer class="shell">© 2026 Rentsu</footer>
+    <footer class="shell footer">
+      <span>© 2026 Rentsu</span>
+      <a href="https://github.com/Rentsu/Rentsu">GitHub profile README ↗</a>
+    </footer>
   </body>
 </html>
