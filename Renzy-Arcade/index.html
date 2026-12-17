@@ -6,7 +6,8 @@
     <meta name="theme-color" content="#0d0f12">
     <meta
       name="description"
-      content="Renzy Arcade brings ten offline puzzle, strategy and arcade games together in one Android app. First release planned for December 20, 2026."
+      content="Ten offline puzzle, strategy and arcade games for Android.
+        First release planned for December 20, 2026."
     >
     <meta property="og:title" content="Renzy Arcade — Ten games. One arcade.">
     <meta
@@ -16,9 +17,9 @@
     <meta property="og:image" content="https://rentsu.github.io/Renzy-Arcade/assets/logo.webp">
     <meta property="og:url" content="https://rentsu.github.io/Renzy-Arcade/">
     <link rel="icon" href="assets/logo.webp" type="image/webp">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
     <title>Renzy Arcade — Ten games. One arcade.</title>
-    <script src="app.js" defer></script>
+    <script src="app.js?v=2" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +27,7 @@
       <div class="nav shell">
         <a class="brand" href="#main">
           <img src="assets/logo.webp" alt="" width="42" height="42">
-          <span>Renzy<span class="brand-accent"> Arcade</span></span>
+          <span>Renzy Arcade</span>
         </a>
         <button type="button" class="menu-toggle" aria-controls="nav-links" aria-expanded="false">
           Menu <span aria-hidden="true">☰</span>
@@ -34,7 +35,7 @@
         <nav id="nav-links" aria-label="Main navigation">
           <a href="#games">Games</a>
           <a href="#features">Features</a>
-          <a href="#download">Download</a>
+          <a href="#download">Releases</a>
           <a class="nav-source" href="https://github.com/Rentsu/Renzy-Arcade">
             GitHub <span aria-hidden="true">↗</span>
           </a>
@@ -44,70 +45,51 @@
     <main id="main">
       <section class="hero shell" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="release-line">
-            <span class="dot"></span>
-            First release planned · Dec 20, 2026
-          </div>
-          <h1 id="hero-title">Ten games.<br><em>One arcade.</em></h1>
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            v1.0 · Planned for December 20, 2026
+          </p>
+          <h1 id="hero-title">Your offline<br> <em>playroom.</em></h1>
           <p class="hero-description">
-            Classic puzzles, smart strategy and fast-paced arcade challenges. A whole playroom in
-            one offline Android app.
+            Ten classic and original games in one Android app. Play puzzles,
+            challenge the AI, or test your reflexes — without an internet connection.
           </p>
           <div class="actions">
-            <a class="button primary" href="#games">
-              Explore games <span aria-hidden="true">↓</span>
+            <a class="button primary" href="#download">
+              Get release information <span aria-hidden="true">→</span>
             </a>
-            <a class="button secondary" href="https://github.com/Rentsu/Renzy-Arcade/releases">
-              View releases <span aria-hidden="true">↗</span>
-            </a>
+            <a class="button secondary" href="#games">Explore games</a>
           </div>
-          <div class="hero-meta">
-            <span>Android 8.0+</span>
-            <span>Offline gameplay</span>
-            <span>Open source</span>
-          </div>
+          <ul class="hero-meta" aria-label="Platform and project details">
+            <li>Android 8.0+</li>
+            <li>Offline</li>
+            <li>Open source</li>
+          </ul>
         </div>
         <figure class="hero-art">
-          <div class="art-grid" aria-hidden="true">
+          <div class="hero-art-heading">
+            <strong>Featured games</strong>
+            <a class="text-link" href="#games">All 10 games <span aria-hidden="true">↗</span></a>
           </div>
-          <img
-            class="hero-banner hero-banner-top"
-            src="assets/chess.webp"
-            alt=""
-            width="800"
-            height="400"
-          >
-          <img
-            class="hero-banner hero-banner-bottom"
-            src="assets/2048.webp"
-            alt=""
-            width="800"
-            height="400"
-          >
-          <div class="device">
+          <div class="hero-covers">
             <img
-              src="assets/playroom.webp"
-              alt="Earlier Renzy Arcade Android playroom showing the progress panel and game cards."
-              width="480"
-              height="942"
+              class="hero-cover-main"
+              src="assets/chess.webp"
+              alt="Chess"
+              width="800"
+              height="400"
               fetchpriority="high"
             >
+            <img src="assets/2048.webp" alt="2048" width="800" height="400">
+            <img src="assets/rush.webp" alt="Geometry Rush" width="800" height="400">
           </div>
-          <img
-            class="floating-logo"
-            src="assets/logo.webp"
-            alt="Renzy Arcade logo"
-            width="512"
-            height="512"
-          >
-          <figcaption>Actual pre-release Android interface · earlier build</figcaption>
         </figure>
       </section>
       <section class="library section shell" id="games" aria-labelledby="games-title">
         <div class="section-heading">
           <div>
-            <h2 id="games-title">Find your next game.</h2>
-            <p>Ten different ways to play.</p>
+            <h2 id="games-title">Game library</h2>
+            <p>Explore puzzles, strategy, arcade and card games.</p>
           </div>
           <span class="count" id="game-count" aria-live="polite">10 games</span>
         </div>
@@ -246,31 +228,31 @@
           <p class="preview-caption">Pre-release screenshots from an earlier build.</p>
         </div>
         <div class="feature-copy">
-          <h2 id="features-title">Your progress.<br><em>Your playroom.</em></h2>
+          <h2 id="features-title">Play at your own pace.</h2>
           <div class="feature-list">
             <article>
-              <span class="feature-icon" aria-hidden="true">✦</span>
+
               <div>
                 <h3>XP &amp; achievements</h3>
                 <p>Earn XP as you play, unlock milestones and track your growth.</p>
               </div>
             </article>
             <article>
-              <span class="feature-icon" aria-hidden="true">✓</span>
+
               <div>
                 <h3>Daily challenges</h3>
                 <p>Optional objectives without a penalty for taking a day off.</p>
               </div>
             </article>
             <article>
-              <span class="feature-icon" aria-hidden="true">↗</span>
+
               <div>
                 <h3>Local saves &amp; records</h3>
                 <p>Resume saved games and revisit your completed sessions.</p>
               </div>
             </article>
             <article>
-              <span class="feature-icon" aria-hidden="true">⇄</span>
+
               <div>
                 <h3>Portable progress backups</h3>
                 <p>Export and restore progress with a local .rab file.</p>
@@ -282,15 +264,20 @@
       <section id="download" class="section shell" aria-labelledby="download-title">
         <div class="download-panel">
           <div class="download-copy">
-            <p class="version-label">Renzy Arcade v1.0</p>
-            <h2 id="download-title">Ready when<br><em>you are.</em></h2>
+            <p class="eyebrow">Renzy Arcade v1.0</p>
+            <h2 id="download-title">Get the latest release.</h2>
             <p>
-              The first public release is planned for December 20, 2026. APKs and source archives
-              will be available on GitHub Releases once published.
+              The first public release is planned for December 20, 2026.
+              APKs and source archives will be available on GitHub Releases once published.
             </p>
-            <a class="button primary" href="https://github.com/Rentsu/Renzy-Arcade/releases">
-              GitHub Releases <span aria-hidden="true">↗</span>
-            </a>
+            <div class="actions">
+              <a class="button primary" href="https://github.com/Rentsu/Renzy-Arcade/releases">
+                GitHub Releases <span aria-hidden="true">↗</span>
+              </a>
+              <a class="button secondary" href="https://github.com/Rentsu/Renzy-Arcade">
+                Source code
+              </a>
+            </div>
           </div>
           <div class="release-details">
             <h3>Release information</h3>
