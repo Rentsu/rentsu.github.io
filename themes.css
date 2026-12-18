@@ -1,0 +1,102 @@
+/* Shared Rentsu appearance tokens. Keep in sync with ArcadeTheme.java. */
+:root[data-theme="arcade"] {
+  color-scheme: dark;
+  --theme-bg: #0d0f12;
+  --theme-panel: #20242d;
+  --theme-text: #f3f4f0;
+  --theme-muted: #aeb6bf;
+  --theme-accent: #b8ff5c;
+  --theme-fill: #b8ff5c;
+  --theme-ink: #10150d;
+  --theme-secondary: #ffc44d;
+  --theme-border: #35404a;
+  --theme-raised: #2b3139;
+  --theme-selected: #26362a;
+  --theme-track: #3d464b;
+  --theme-success: #b8ff5c;
+  --theme-warning: #ffc44d;
+  --theme-error: #ff9292;
+}
+
+:root[data-theme="daylight"] {
+  color-scheme: light;
+  --theme-bg: #f7f9f5;
+  --theme-panel: #ffffff;
+  --theme-text: #17221a;
+  --theme-muted: #536259;
+  --theme-accent: #35651e;
+  --theme-fill: #b8ef65;
+  --theme-ink: #16280d;
+  --theme-secondary: #b8ef65;
+  --theme-border: #d5e0d1;
+  --theme-raised: #edf2e9;
+  --theme-selected: #e2f0d8;
+  --theme-track: #d1dbcb;
+  --theme-success: #35651e;
+  --theme-warning: #8a5100;
+  --theme-error: #a52b32;
+}
+
+:root[data-theme="dapithaya"] {
+  color-scheme: dark;
+  --theme-bg: #201924;
+  --theme-panel: #332536;
+  --theme-text: #fff4e9;
+  --theme-muted: #ccb9c9;
+  --theme-accent: #ffb477;
+  --theme-fill: #ffb477;
+  --theme-ink: #201924;
+  --theme-secondary: #d3a7ff;
+  --theme-border: #64475e;
+  --theme-raised: #422f44;
+  --theme-selected: #513848;
+  --theme-track: #62465e;
+  --theme-success: #a6e8ab;
+  --theme-warning: #ffc479;
+  --theme-error: #ff9ead;
+}
+
+:root[data-theme="lunar"] {
+  color-scheme: dark;
+  --theme-bg: #101c33;
+  --theme-panel: #20304d;
+  --theme-text: #f0f5fc;
+  --theme-muted: #b5c9e4;
+  --theme-accent: #a8d8ff;
+  --theme-fill: #a8d8ff;
+  --theme-ink: #101c33;
+  --theme-secondary: #fff4d6;
+  --theme-border: #3b5275;
+  --theme-raised: #283b59;
+  --theme-selected: #324d70;
+  --theme-track: #405676;
+  --theme-success: #a6e8ab;
+  --theme-warning: #ffd18a;
+  --theme-error: #ffb0b9;
+}
+
+.theme-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--theme-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.theme-picker select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background: var(--theme-panel);
+  color: var(--theme-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-picker select:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 3px;
+}

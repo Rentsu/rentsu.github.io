@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-default-theme="arcade" data-theme="arcade">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,9 @@
     <meta property="og:image" content="https://rentsu.github.io/Renzy-Arcade/assets/logo.webp">
     <meta property="og:url" content="https://rentsu.github.io/Renzy-Arcade/">
     <link rel="icon" href="assets/logo.webp" type="image/webp">
-    <link rel="stylesheet" href="style.css?v=2">
+    <script src="../theme.js?v=1"></script>
+    <link rel="stylesheet" href="../themes.css?v=1">
+    <link rel="stylesheet" href="style.css?v=6">
     <title>Renzy Arcade — Ten games. One arcade.</title>
     <script src="app.js?v=2" defer></script>
   </head>
@@ -39,6 +41,15 @@
           <a class="nav-source" href="https://github.com/Rentsu/Renzy-Arcade">
             GitHub <span aria-hidden="true">↗</span>
           </a>
+          <label class="theme-picker">
+            <span>Theme</span>
+            <select data-theme-picker aria-label="Color theme">
+              <option value="arcade" selected>Arcade</option>
+              <option value="daylight">Daylight</option>
+              <option value="dapithaya">Dapithaya</option>
+              <option value="lunar">Lunar</option>
+            </select>
+          </label>
         </nav>
       </div>
     </header>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-default-theme="daylight" data-theme="daylight">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,9 @@
       name="description"
       content="Rentsu, a student developer exploring Android and web development."
     >
-    <link rel="stylesheet" href="style.css?v=5">
+    <script src="theme.js?v=1"></script>
+    <link rel="stylesheet" href="themes.css?v=1">
+    <link rel="stylesheet" href="style.css?v=6">
     <title>Rentsu — Development Portfolio</title>
   </head>
   <body>
@@ -21,6 +23,15 @@
           <a href="#projects">Projects</a>
           <a href="#skills">Skills</a>
           <a class="nav-github" href="https://github.com/Rentsu">GitHub ↗</a>
+          <label class="theme-picker">
+            <span>Theme</span>
+            <select data-theme-picker aria-label="Color theme">
+              <option value="arcade">Arcade</option>
+              <option value="daylight" selected>Daylight</option>
+              <option value="dapithaya">Dapithaya</option>
+              <option value="lunar">Lunar</option>
+            </select>
+          </label>
         </nav>
       </div>
     </header>
