@@ -185,7 +185,7 @@ em {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--theme-fill);
+  background: var(--theme-secondary);
 }
 
 h1 {
@@ -267,7 +267,7 @@ h1 {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--theme-fill);
+  background: var(--theme-secondary);
 }
 
 .hero-art {

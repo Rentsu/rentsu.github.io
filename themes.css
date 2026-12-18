@@ -75,6 +75,101 @@
   --theme-error: #ffb0b9;
 }
 
+:root[data-theme="cyber"] {
+  color-scheme: dark;
+  --theme-bg: #0d0a1f;
+  --theme-panel: #1b1535;
+  --theme-text: #f6f0ff;
+  --theme-muted: #c4b8e4;
+  --theme-accent: #c084fc;
+  --theme-fill: #a855f7;
+  --theme-ink: #0d0a1f;
+  --theme-secondary: #22d3ee;
+  --theme-border: #423760;
+  --theme-raised: #251d43;
+  --theme-selected: #342653;
+  --theme-track: #514269;
+  --theme-success: #a7f3d0;
+  --theme-warning: #ffd166;
+  --theme-error: #ffb1c5;
+}
+
+:root[data-theme="horizon"] {
+  color-scheme: dark;
+  --theme-bg: #0b1220;
+  --theme-panel: #17243a;
+  --theme-text: #fff4e7;
+  --theme-muted: #b9c6d8;
+  --theme-accent: #ff9b52;
+  --theme-fill: #ff7a1a;
+  --theme-ink: #0b1220;
+  --theme-secondary: #ffd166;
+  --theme-border: #34465f;
+  --theme-raised: #20304a;
+  --theme-selected: #392e35;
+  --theme-track: #455771;
+  --theme-success: #a7f3d0;
+  --theme-warning: #ffd166;
+  --theme-error: #ffb0b9;
+}
+
+:root[data-theme="crimson"] {
+  color-scheme: light;
+  --theme-bg: #faf4e8;
+  --theme-panel: #fffbf3;
+  --theme-text: #1c1c1c;
+  --theme-muted: #62554f;
+  --theme-accent: #a41f30;
+  --theme-fill: #e63946;
+  --theme-ink: #000000;
+  --theme-secondary: #1c1c1c;
+  --theme-border: #e4cfc4;
+  --theme-raised: #f2e7d9;
+  --theme-selected: #f5dfd7;
+  --theme-track: #e0c9bb;
+  --theme-success: #28643f;
+  --theme-warning: #875300;
+  --theme-error: #a41f30;
+}
+
+:root[data-theme="volt"] {
+  color-scheme: dark;
+  --theme-bg: #080f1f;
+  --theme-panel: #15233b;
+  --theme-text: #e0f2fe;
+  --theme-muted: #b4c7dd;
+  --theme-accent: #85b7ff;
+  --theme-fill: #3b82f6;
+  --theme-ink: #080f1f;
+  --theme-secondary: #e0f2fe;
+  --theme-border: #354968;
+  --theme-raised: #1d304b;
+  --theme-selected: #263d60;
+  --theme-track: #3d5577;
+  --theme-success: #a7f3d0;
+  --theme-warning: #ffd166;
+  --theme-error: #ffb0b9;
+}
+
+:root[data-theme="pulse"] {
+  color-scheme: dark;
+  --theme-bg: #141218;
+  --theme-panel: #26212c;
+  --theme-text: #fff2f7;
+  --theme-muted: #d1c0cb;
+  --theme-accent: #ff80ab;
+  --theme-fill: #ff3d81;
+  --theme-ink: #141218;
+  --theme-secondary: #ffe14d;
+  --theme-border: #4f3c4b;
+  --theme-raised: #332b38;
+  --theme-selected: #472c42;
+  --theme-track: #61445a;
+  --theme-success: #a7f3d0;
+  --theme-warning: #ffe14d;
+  --theme-error: #ffb8bf;
+}
+
 .theme-picker {
   display: inline-flex;
   align-items: center;

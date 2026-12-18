@@ -7,7 +7,12 @@
     arcade: "#0d0f12",
     daylight: "#f7f9f5",
     dapithaya: "#201924",
-    lunar: "#101c33"
+    lunar: "#101c33",
+    cyber: "#0d0a1f",
+    horizon: "#0b1220",
+    crimson: "#faf4e8",
+    volt: "#080f1f",
+    pulse: "#141218"
   };
   const fallback = root.dataset.defaultTheme;
 

@@ -166,7 +166,7 @@ main {
   content: "";
   flex: 0 0 18px;
   height: 2px;
-  background: var(--accent);
+  background: var(--theme-secondary);
 }
 
 h1 {
