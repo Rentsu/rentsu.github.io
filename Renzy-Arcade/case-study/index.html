@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-default-theme="arcade" data-theme="arcade">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="The design, architecture and development of Renzy Arcade.">
+  <link rel="icon" href="../assets/logo.webp" type="image/webp">
+  <script src="../../theme.js?v=2"></script>
+  <link rel="stylesheet" href="../../themes.css?v=2">
+  <link rel="stylesheet" href="../resources.css?v=1">
+  <title>Case study · Renzy Arcade</title>
+  
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="resource-header">
+    <div class="shell navigation">
+      <a class="brand" href="../">
+        <img src="../assets/logo.webp" width="40" height="40" alt="">
+        <span>Renzy Arcade</span>
+      </a>
+      <nav aria-label="Resource navigation">
+        <a href="../../">Portfolio</a>
+        <a href="../case-study/">Case study</a>
+        <a href="../rab-inspector/">.rab Inspector</a>
+          <label class="theme-picker">
+            <span>Theme</span>
+            <select data-theme-picker aria-label="Color theme">
+              <option value="arcade" selected>Arcade</option>
+              <option value="daylight">Daylight</option>
+              <option value="dapithaya">Dapithaya</option>
+              <option value="lunar">Lunar</option>
+              <option value="cyber">Cyber</option>
+              <option value="horizon">Horizon</option>
+              <option value="crimson">Crimson</option>
+              <option value="volt">Volt</option>
+              <option value="pulse">Pulse</option>
+            </select>
+          </label>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="case-intro">
+      <div>
+        <p class="eyebrow">Development case study · December 2026</p>
+        <h1>Building an <em>offline arcade.</em></h1>
+        <p class="lead">
+          A single Android app for ten games, shared progression and
+          portable saves. Built with Java and Sketchware Pro, with
+          native Stockfish for chess.
+        </p>
+        <div class="actions">
+          <a class="button primary"
+            href="https://github.com/Rentsu/Renzy-Arcade">View source ↗</a>
+          <a class="button" href="../rab-inspector/">Inspect a backup →</a>
+        </div>
+      </div>
+      <figure class="case-visual">
+        <img src="../assets/chess.webp" alt="Renzy Arcade chess artwork"
+          width="800" height="400">
+        <div class="cover-pair">
+          <img src="../assets/2048.webp" alt="2048 artwork"
+            width="800" height="400">
+          <img src="../assets/rush.webp" alt="Geometry Rush artwork"
+            width="800" height="400">
+        </div>
+      </figure>
+    </section>
+    <dl class="metrics">
+      <div><dt>Games</dt><dd>10</dd></div>
+      <div><dt>Appearance themes</dt><dd>9</dd></div>
+      <div><dt>Public release</dt><dd class="small-value">v1.0-alpha.1</dd></div>
+      <div><dt>Platform</dt><dd class="small-value">Android 8+</dd></div>
+    </dl>
+    <section class="content-section">
+      <h2>One library, different play styles</h2>
+      <div class="two-column">
+        <article>
+          <h3>The challenge</h3>
+          <p>
+            Make puzzle, strategy, card and action games feel like one product
+            without forcing them to share the same gameplay implementation.
+            Players should be able to leave a session, return to it, and retain
+            their progress even without an internet connection.
+          </p>
+        </article>
+        <article>
+          <h3>The approach</h3>
+          <p>
+            Separate each game's rules from its screen and use shared services
+            for progression, history, theme selection and backup. Keep board
+            dimensions proportional while adapting the surrounding interface
+            to available screen space.
+          </p>
+        </article>
+      </div>
+    </section>
+    <section class="content-section">
+      <h2>Interface and design system</h2>
+      <p class="section-copy">
+        Arcade and Crimson demonstrate the same navigation, information
+        hierarchy and game artwork across dark and light appearances.
+      </p>
+      <div class="screens">
+        <figure>
+          <img loading="lazy"
+            src="https://raw.githubusercontent.com/Rentsu/Renzy-Arcade/v1.0-alpha.1/docs/screenshots/home-dark.jpg"
+            alt="Home · Arcade release screenshot" width="704" height="1536">
+          <figcaption>Home · Arcade</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy"
+            src="https://raw.githubusercontent.com/Rentsu/Renzy-Arcade/v1.0-alpha.1/docs/screenshots/games-dark.jpg"
+            alt="Library · Arcade release screenshot" width="704" height="1536">
+          <figcaption>Library · Arcade</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy"
+            src="https://raw.githubusercontent.com/Rentsu/Renzy-Arcade/v1.0-alpha.1/docs/screenshots/records-crimson.jpg"
+            alt="Records · Crimson release screenshot" width="704" height="1536">
+          <figcaption>Records · Crimson</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy"
+            src="https://raw.githubusercontent.com/Rentsu/Renzy-Arcade/v1.0-alpha.1/docs/screenshots/profile-crimson.jpg"
+            alt="Profile · Crimson release screenshot" width="704" height="1536">
+          <figcaption>Profile · Crimson</figcaption>
+        </figure>
+      </div>
+      <p class="note">Screenshots show the released alpha interface, not a mockup.</p>
+    </section>
+    <section class="content-section">
+      <h2>Architecture</h2>
+      <div class="architecture">
+        <article>
+          <h3>Presentation</h3>
+          <p>Android activities, game screens, reusable themed controls.</p>
+        </article>
+        <div class="connector" aria-hidden="true">↓</div>
+        <article>
+          <h3>Game logic</h3>
+          <p>Independent Java engines and a native Stockfish chess engine.</p>
+        </article>
+        <div class="connector" aria-hidden="true">↓</div>
+        <article>
+          <h3>Shared progress</h3>
+          <p>XP, achievements, daily challenges, history and session checkpoints.</p>
+        </article>
+        <div class="connector" aria-hidden="true">↓</div>
+        <article>
+          <h3>Local persistence</h3>
+          <p>SharedPreferences and bounded, checksummed .rab backups.</p>
+        </article>
+      </div>
+    </section>
+    <section class="content-section">
+      <h2>From prototype to public alpha</h2>
+      <ol class="timeline">
+        <li><strong>Build 028–028a</strong><p>Daily challenges and clock protection.</p></li>
+        <li><strong>Build 029–030</strong><p>Gameplay polish and performance optimization.</p></li>
+        <li><strong>Build 031</strong><p>Regression testing, checkpoint recovery and backup safety.</p></li>
+        <li><strong>Build 032–033</strong><p>Release preparation, responsive hub and theme integration.</p></li>
+        <li><strong>v1.0-alpha.1 · December 18, 2026</strong><p>First public pre-release on GitHub.</p></li>
+        <li><strong>Build 034</strong><p>Source-level refinements to game controls and theme contrast.</p></li>
+      </ol>
+    </section>
+    <section class="content-section">
+      <h2>Quality and trade-offs</h2>
+      <div class="two-column">
+        <article>
+          <h3>Regression coverage</h3>
+          <p>
+            The release test report records 20,704 JVM assertions across
+            achievements, backup handling, catalog breakpoints and themes.
+            Backup verification also checks partial writes and invalid data.
+          </p>
+          <a class="text-link"
+            href="https://github.com/Rentsu/Renzy-Arcade/blob/main/docs/TEST_REPORT.md">
+            Read test report ↗
+          </a>
+        </article>
+        <article>
+          <h3>Remaining work</h3>
+          <p>
+            JVM tests do not replace on-device testing. Android lifecycle,
+            real storage providers, physics behavior and other CPU
+            architectures require further verification. The released APK
+            includes ARM64 Stockfish and retains version name 1.0 internally.
+          </p>
+        </article>
+      </div>
+    </section>
+    <section class="resource-callout">
+      <div>
+        <h2>Inspect progress backups</h2>
+        <p>Read XP, records and save-slot metadata directly in your browser.</p>
+      </div>
+      <a class="button primary" href="../rab-inspector/">Open .rab Inspector →</a>
+    </section>
+  </main>
+  <footer class="shell resource-footer">
+    <a href="../">Renzy Arcade</a>
+    <a href="https://github.com/Rentsu/Renzy-Arcade">Source code ↗</a>
+    <span>© 2026 Rentsu</span>
+  </footer>
+</body>
+</html>

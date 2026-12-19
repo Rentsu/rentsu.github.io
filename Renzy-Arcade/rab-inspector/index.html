@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-default-theme="arcade" data-theme="arcade">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="Inspect Renzy Arcade progress backups locally.">
+  <link rel="icon" href="../assets/logo.webp" type="image/webp">
+  <script src="../../theme.js?v=2"></script>
+  <link rel="stylesheet" href="../../themes.css?v=2">
+  <link rel="stylesheet" href="../resources.css?v=1">
+  <title>.rab Inspector · Renzy Arcade</title>
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="resource-header">
+    <div class="shell navigation">
+      <a class="brand" href="../">
+        <img src="../assets/logo.webp" width="40" height="40" alt="">
+        <span>Renzy Arcade</span>
+      </a>
+      <nav aria-label="Resource navigation">
+        <a href="../../">Portfolio</a>
+        <a href="../case-study/">Case study</a>
+        <a href="../rab-inspector/">.rab Inspector</a>
+          <label class="theme-picker">
+            <span>Theme</span>
+            <select data-theme-picker aria-label="Color theme">
+              <option value="arcade" selected>Arcade</option>
+              <option value="daylight">Daylight</option>
+              <option value="dapithaya">Dapithaya</option>
+              <option value="lunar">Lunar</option>
+              <option value="cyber">Cyber</option>
+              <option value="horizon">Horizon</option>
+              <option value="crimson">Crimson</option>
+              <option value="volt">Volt</option>
+              <option value="pulse">Pulse</option>
+            </select>
+          </label>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="tool-intro">
+      <p class="eyebrow">Renzy Arcade · Backup utility</p>
+      <h1>.rab <em>Inspector</em></h1>
+      <p class="lead">
+        Examine local progress backups without importing them into the app.
+        Files and passphrases stay in this browser.
+      </p>
+    </section>
+    <section class="file-panel" aria-labelledby="file-title">
+      <div class="drop-area" id="drop-area">
+        <h2 id="file-title">Choose a backup</h2>
+        <p>Drop a .rab file here or browse your device.</p>
+        <label class="file-label" for="backup-file">Backup file</label>
+        <input id="backup-file" type="file" accept=".rab,application/octet-stream">
+        <p class="note">RAB1, encrypted RAB2 and RAB3 · Up to 32.25 MiB</p>
+      </div>
+      <form id="unlock-form" hidden>
+        <label for="passphrase">Legacy backup passphrase</label>
+        <div class="actions">
+          <input type="password" id="passphrase" minlength="12" maxlength="256"
+            autocomplete="off" required>
+          <button class="button primary" type="submit">Inspect encrypted backup</button>
+        </div>
+      </form>
+      <div class="file-status">
+        <p id="status" role="status" aria-live="polite">No backup selected.</p>
+        <button id="clear" class="button" type="button" hidden>Clear</button>
+      </div>
+      <noscript>This inspector requires JavaScript to read backup files.</noscript>
+    </section>
+    <section id="results" hidden aria-labelledby="results-title">
+      <div class="results-heading">
+        <div>
+          <h2 id="results-title">Inspection results</h2>
+          <p id="file-details" class="note"></p>
+        </div>
+        <button id="copy-report" class="button" type="button">Copy summary</button>
+      </div>
+      <dl class="metrics" id="metrics"></dl>
+      <div id="warnings" class="notice"></div>
+      <section class="content-section">
+        <h2>Game history</h2>
+        <div id="history" class="data-list"></div>
+        <details id="recent-panel" hidden>
+          <summary>Recent sessions</summary>
+          <div id="recent" class="data-list"></div>
+        </details>
+      </section>
+      <section class="content-section">
+        <h2>Saved sessions</h2>
+        <p class="note">Slot presence and portable record metadata only.</p>
+        <div id="slots" class="data-list"></div>
+      </section>
+      <section class="content-section">
+        <h2>Daily challenges</h2>
+        <div id="daily" class="data-list"></div>
+      </section>
+      <details>
+        <summary>Stored numeric records</summary>
+        <div id="counters" class="data-list"></div>
+      </details>
+    </section>
+    <section class="content-section privacy">
+      <h2>What is checked?</h2>
+      <p>
+        The inspector checks file size, supported headers, SHA-256 checksums,
+        typed fields, history structure and portable slot framing.
+        Encrypted RAB2 backups are decrypted locally using the supplied passphrase.
+      </p>
+      <p>
+        Checksums detect accidental damage, not authenticity. The Android
+        installation's HMAC key is unavailable here, and full per-game restore
+        validation is not implemented. A successful inspection does not guarantee
+        a valid restore. Original files are never changed.
+      </p>
+    </section>
+  </main>
+  <footer class="shell resource-footer">
+    <a href="../">Renzy Arcade</a>
+    <a href="https://github.com/Rentsu/Renzy-Arcade">Source code ↗</a>
+    <span>© 2026 Rentsu</span>
+  </footer>
+</body>
+</html>
