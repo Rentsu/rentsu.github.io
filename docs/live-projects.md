@@ -6,15 +6,17 @@ custom project links are matched using the repository name; new repositories
 automatically receive a basic source-code card.
 
 - Repository descriptions, star and fork counts, pushed dates and languages
-  are read from GitHub. Published releases, prerelease status, release-asset
+  are read from GitHub. The Tech stack is a flat, alphabetical list of all
+  detected languages across these public projects, including minor languages.
+  Published releases, prerelease status, release-asset
   download totals and the last push workflow run are fetched separately.
 - Source versions are read from the initial README metadata lines (version
   headings or bold Build/version declarations). A release is not assumed
   just because a source version exists. Tags are a fallback.
-- The client stores a snapshot and last check time in localStorage for 30
+- The client stores a snapshot and last check time in localStorage for 10
   minutes, including failed checks, and reuses unchanged detail data for up
   to six hours. Automatic checks run only when the page is visible and the
-  cache expires. The Refresh button explicitly requests a fresh snapshot.
+  cache expires; there is no manual refresh control.
   The client uses no credentials. Rate-limit failures preserve saved data.
 - A scheduled workflow refreshes the public JSON snapshot every six hours,
   or on manual dispatch. The site can read the JSON directly from the
