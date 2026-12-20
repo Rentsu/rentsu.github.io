@@ -1,7 +1,7 @@
-import { collect, makeRequester, newestSnapshot, repoUrl, validSnapshot } from "./github-data.mjs";
+import { collect, makeRequester, newestSnapshot, repoUrl, repositoryLanguages, validSnapshot } from "./github-data.mjs";
 
 const CACHE_KEY = "rentsu.github-projects.v1";
-const LIVE_TTL = 30 * 60 * 1000;
+const LIVE_TTL = 10 * 60 * 1000;
 const SNAPSHOT_URL = "./data/github-projects.json";
 // A GITHUB_TOKEN snapshot commit does not trigger a Pages rebuild. Reading
 // the public branch directly keeps its cache current without a deploy token.
@@ -9,7 +9,8 @@ const RAW_SNAPSHOT_URL = "https://raw.githubusercontent.com/Rentsu/rentsu.github
 const grid = document.querySelector("#github-projects");
 const status = document.querySelector("#github-sync-status");
 const summary = document.querySelector("#github-summary");
-const refresh = document.querySelector("#github-refresh");
+const languageList = document.querySelector("#github-languages");
+const languageStatus = document.querySelector("#github-languages-status");
 
 let current = null;
 let running = false;
@@ -118,7 +119,7 @@ function updateCard(li, repo) {
   if (Array.isArray(repo.languages) && repo.languages.length) {
     // Keep hand-authored stack tags and merge detected languages.
     const existing = new Set(Array.from(languages?.children || [], item => item.textContent.trim().toLowerCase()));
-    for (const language of repo.languages.filter(value => typeof value === "string")) {
+    for (const language of repo.languages.slice(0, 5).filter(value => typeof value === "string")) {
       if (!existing.has(language.toLowerCase())) {
         const tag = element("li", "github-language", language);
         languages?.append(tag);
@@ -158,6 +159,17 @@ function updateCard(li, repo) {
   if (meta.childNodes.length) content.insertBefore(meta, content.querySelector(".project-footer"));
 }
 
+function renderLanguages(repositories) {
+  if (!languageList || !languageStatus) return;
+  const languages = repositoryLanguages(repositories);
+  languageList.replaceChildren(...languages.map(language => element("li", "", language)));
+  const complete = repositories.every(repo => repo.languagesComplete === true);
+  languageStatus.textContent = languages.length
+    ? (complete ? "" : "Some language data may be incomplete.")
+    : "No repository languages available.";
+  languageStatus.hidden = !languageStatus.textContent;
+}
+
 function render(snapshot, source) {
   if (!validSnapshot(snapshot)) return;
   current = snapshot;
@@ -180,6 +192,7 @@ function render(snapshot, source) {
     grid.append(li);
   }
   const repos = snapshot.repositories;
+  renderLanguages(repos);
   const fields = [repos.length + (repos.length === 1 ? " public project" : " public projects")];
   if (repos.every(repo => number(repo.stars))) fields.push(repos.reduce((sum, repo) => sum + repo.stars, 0).toLocaleString() + " stars");
   if (repos.every(repo => number(repo.forks))) fields.push(repos.reduce((sum, repo) => sum + repo.forks, 0).toLocaleString() + " forks");
@@ -192,21 +205,20 @@ function render(snapshot, source) {
     : "Saved GitHub data · " + checked;
 }
 
-async function sync(manual = false) {
+async function sync() {
   if (running) return;
   running = true;
-  refresh.disabled = true;
-  refresh.hidden = false;
   try {
     const cache = readCache();
     const cacheAge = cache ? Date.now() - cache.checkedAt : Infinity;
-    if (!manual && cacheAge >= 0 && cacheAge < LIVE_TTL) {
+    if (cacheAge >= 0 && cacheAge < LIVE_TTL) {
       if (cache.snapshot) {
         render(cache.snapshot, "cached");
         if (!cache.live) status.textContent += " · Live service unavailable";
         else if (cache.snapshot.partial) status.textContent += " · Some details unavailable or cached";
       } else {
         status.textContent = "Live GitHub data unavailable. Showing curated projects.";
+        renderLanguages([]);
       }
       return;
     }
@@ -218,7 +230,7 @@ async function sync(manual = false) {
     const previous = newestSnapshot(saved, remote);
     if (previous && previous !== current) render(previous, "cached");
     try {
-      const snapshot = await collect(makeRequester(), previous, manual);
+      const snapshot = await collect(makeRequester(), previous);
       render(snapshot, "live");
       saveCache(snapshot, true);
     } catch {
@@ -229,17 +241,16 @@ async function sync(manual = false) {
       } else {
         saveCache(null, false);
         status.textContent = "Live GitHub data unavailable. Showing curated projects.";
+        renderLanguages([]);
       }
     }
   } finally {
     running = false;
-    refresh.disabled = false;
     scheduleRefresh();
   }
 }
 
-if (grid && refresh && status && summary) {
-  refresh.addEventListener("click", () => sync(true));
+if (grid && status && summary) {
   sync();
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") sync();
