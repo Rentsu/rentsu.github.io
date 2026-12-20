@@ -81,6 +81,16 @@ export function validSnapshot(snapshot) {
       validName.test(repo.name) && repo.name.toLowerCase() !== OWNER.toLowerCase());
 }
 
+export function repositoryLanguages(repositories) {
+  const languages = new Set();
+  for (const repo of repositories) {
+    for (const language of [repo.language, ...(Array.isArray(repo.languages) ? repo.languages : [])]) {
+      if (typeof language === "string" && language.trim()) languages.add(language.trim());
+    }
+  }
+  return [...languages].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
+}
+
 export function newestSnapshot(...snapshots) {
   return snapshots.filter(validSnapshot).sort((a, b) =>
     Date.parse(b.generatedAt) - Date.parse(a.generatedAt))[0] || null;
@@ -118,9 +128,11 @@ async function details(request, repo, old, now) {
   const preserve = async (field, load) => {
     try {
       result[field] = await load();
+      return true;
     } catch {
       failed = true;
       result[field] = old?.[field] ?? null;
+      return false;
     }
   };
 
@@ -134,12 +146,12 @@ async function details(request, repo, old, now) {
     const tags = await request(`${root}/tags?per_page=1`);
     return text(tags?.[0]?.name) || null;
   });
-  await preserve("languages", async () => {
+  result.languagesComplete = await preserve("languages", async () => {
     const languages = await request(`${root}/languages`);
     if (!languages || Array.isArray(languages) || typeof languages !== "object")
       throw new Error("Invalid language response");
     return Object.entries(languages).filter(([, bytes]) => count(bytes) !== null)
-      .sort((a, b) => b[1] - a[1]).map(([name]) => name).slice(0, 5);
+      .sort((a, b) => b[1] - a[1]).map(([name]) => name);
   });
   await preserve("ci", async () => {
     const runs = await request(`${root}/actions/runs?branch=${encodeURIComponent(repo.default_branch)}&event=push&per_page=1`, "json", true);
@@ -163,11 +175,11 @@ export async function collect(request, previous = null, force = false, now = new
   for (let offset = 0; offset < rows.length; offset += 2) {
     const group = await Promise.all(rows.slice(offset, offset + 2).map(async repo => {
       const old = oldByName.get(repo.name.toLowerCase());
-      const reusable = !force && old && !old.detailsStale && old.pushedAt === repo.pushed_at &&
+      const reusable = !force && old && !old.detailsStale && old.languagesComplete === true && old.pushedAt === repo.pushed_at &&
         Date.parse(now) - Date.parse(old.detailsAt) < DETAILS_TTL;
       const extra = reusable ? {
         sourceVersion: old.sourceVersion, release: old.release, tag: old.tag,
-        languages: old.languages, ci: old.ci, detailsAt: old.detailsAt, detailsStale: false
+        languages: old.languages, languagesComplete: old.languagesComplete, ci: old.ci, detailsAt: old.detailsAt, detailsStale: false
       } : await details(request, repo, old, now);
       return {
         name: repo.name,
