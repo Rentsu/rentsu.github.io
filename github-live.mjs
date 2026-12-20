@@ -1,7 +1,7 @@
 import { collect, makeRequester, newestSnapshot, repoUrl, validSnapshot } from "./github-data.mjs";
 
 const CACHE_KEY = "rentsu.github-projects.v1";
-const LIVE_TTL = 15 * 60 * 1000;
+const LIVE_TTL = 30 * 60 * 1000;
 const SNAPSHOT_URL = "./data/github-projects.json";
 // A GITHUB_TOKEN snapshot commit does not trigger a Pages rebuild. Reading
 // the public branch directly keeps its cache current without a deploy token.
@@ -13,6 +13,8 @@ const refresh = document.querySelector("#github-refresh");
 
 let current = null;
 let running = false;
+let memoryCache = null;
+let refreshTimer = null;
 
 function element(tag, classes, value) {
   const node = document.createElement(tag);
@@ -24,18 +26,33 @@ function element(tag, classes, value) {
 function readCache() {
   try {
     const value = JSON.parse(localStorage.getItem(CACHE_KEY));
-    return validSnapshot(value?.snapshot) ? value : null;
+    if (validSnapshot(value?.snapshot) || value?.snapshot === null) {
+      const checkedAt = value.checkedAt ?? Date.parse(value.snapshot?.generatedAt);
+      if (Number.isFinite(checkedAt) && checkedAt > (memoryCache?.checkedAt ?? 0)) {
+        memoryCache = { ...value, checkedAt };
+      }
+    }
   } catch {
-    return null;
+    // Use the in-memory cache when localStorage is unavailable.
   }
+  return memoryCache;
 }
 
 function saveCache(snapshot, live) {
+  memoryCache = { snapshot, live, checkedAt: Date.now() };
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ snapshot, live }));
+    localStorage.setItem(CACHE_KEY, JSON.stringify(memoryCache));
   } catch {
     // Private browsing or storage limits must not break the portfolio.
   }
+}
+
+function scheduleRefresh() {
+  clearTimeout(refreshTimer);
+  if (document.visibilityState !== "visible") return;
+  const age = Date.now() - (readCache()?.checkedAt ?? 0);
+  const delay = age >= 0 ? Math.max(0, LIVE_TTL - age) : LIVE_TTL;
+  refreshTimer = setTimeout(() => sync(), delay);
 }
 
 async function snapshotFrom(url) {
@@ -182,11 +199,15 @@ async function sync(manual = false) {
   refresh.hidden = false;
   try {
     const cache = readCache();
-    const cacheAge = cache ? Date.now() - Date.parse(cache.snapshot.generatedAt) : Infinity;
-    if (!manual && cache?.live && cacheAge >= 0 && cacheAge < LIVE_TTL) {
-      render(cache.snapshot, "cached");
-      status.textContent = "Recently synced GitHub data" +
-        (cache.snapshot.partial ? " · Some details unavailable or cached" : "");
+    const cacheAge = cache ? Date.now() - cache.checkedAt : Infinity;
+    if (!manual && cacheAge >= 0 && cacheAge < LIVE_TTL) {
+      if (cache.snapshot) {
+        render(cache.snapshot, "cached");
+        if (!cache.live) status.textContent += " · Live service unavailable";
+        else if (cache.snapshot.partial) status.textContent += " · Some details unavailable or cached";
+      } else {
+        status.textContent = "Live GitHub data unavailable. Showing curated projects.";
+      }
       return;
     }
 
@@ -206,19 +227,22 @@ async function sync(manual = false) {
         saveCache(previous, false);
         status.textContent += " · Live service unavailable";
       } else {
+        saveCache(null, false);
         status.textContent = "Live GitHub data unavailable. Showing curated projects.";
       }
     }
   } finally {
     running = false;
     refresh.disabled = false;
+    scheduleRefresh();
   }
 }
 
 if (grid && refresh && status && summary) {
   refresh.addEventListener("click", () => sync(true));
   sync();
-  setInterval(() => {
+  document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") sync();
-  }, LIVE_TTL);
+    else clearTimeout(refreshTimer);
+  });
 }
