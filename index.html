@@ -76,9 +76,6 @@
             <p id="github-summary" class="project-sync-summary"></p>
             <p id="github-sync-status" role="status">Project information updates from GitHub.</p>
           </div>
-          <button class="button secondary" id="github-refresh" type="button" hidden>
-            Refresh
-          </button>
         </div>
         <ul class="project-grid" aria-label="Project list" id="github-projects">
           <li data-repository="Renzy-Arcade">
@@ -346,36 +343,9 @@
         <div class="section-heading">
           <h2 id="skills-title">Tech stack</h2>
         </div>
-        <div class="skills-grid">
-          <article class="skill-card">
-            <h3>Programming</h3>
-            <ul class="tech-list">
-              <li>JavaScript</li>
-              <li>Python</li>
-              <li>C++</li>
-              <li>Java</li>
-            </ul>
-          </article>
-          <article class="skill-card">
-            <h3>Web development</h3>
-            <ul class="tech-list">
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>WebAssembly</li>
-            </ul>
-          </article>
-          <article class="skill-card">
-            <h3>Development tools</h3>
-            <ul class="tech-list">
-              <li>Git</li>
-              <li>GitHub</li>
-              <li>VS Code</li>
-              <li>CMake</li>
-              <li>Android NDK</li>
-              <li>GitHub Actions</li>
-            </ul>
-          </article>
-        </div>
+        <ul class="tech-list repository-languages" id="github-languages" aria-label="Repository languages"></ul>
+        <p class="language-status" id="github-languages-status">Loading repository languages…</p>
+        <noscript>Enable JavaScript to see the languages detected in public projects.</noscript>
         <div class="collaboration">
           <p>Open to collaboration, new ideas and learning opportunities.</p>
           <a class="text-link" href="https://github.com/Rentsu">GitHub profile ↗</a>
