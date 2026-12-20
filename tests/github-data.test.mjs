@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { collect, eligible, makeRequester, newestSnapshot, readmeVersion, validSnapshot } from "../github-data.mjs";
+import { collect, eligible, makeRequester, newestSnapshot, readmeVersion, repositoryLanguages, validSnapshot } from "../github-data.mjs";
 
 const now = "2026-12-20T12:00:00Z";
 const row = (name, overrides = {}) => ({
@@ -94,4 +94,29 @@ test("rate limited requester stops additional network calls", async () => {
   await assert.rejects(() => request("/users/Rentsu/repos"));
   await assert.rejects(() => request("/users/Rentsu/repos"));
   assert.equal(calls, 1);
+});
+
+
+test("aggregate every repository language without duplicate labels or top-five truncation", async () => {
+  const request = mockRequest([row("Engine"), row("Website", { language: "HTML" })]);
+  const snapshot = await collect(async path => {
+    if (path.includes("/languages")) {
+      return { "C++": 1000, Python: 100, HTML: 90, JavaScript: 80, CSS: 70, Shell: 60, CMake: 50 };
+    }
+    return request(path);
+  }, null, false, now);
+  assert.equal(snapshot.repositories[0].languages.length, 7);
+  assert.equal(snapshot.repositories[0].languagesComplete, true);
+  assert.deepEqual(repositoryLanguages(snapshot.repositories), ["C++", "CMake", "CSS", "HTML", "JavaScript", "Python", "Shell"]);
+  assert.deepEqual(repositoryLanguages([{ language: "Java", languages: null }]), ["Java"]);
+  assert.deepEqual(repositoryLanguages([]), []);
+});
+
+test("refresh legacy snapshots that may only contain five languages", async () => {
+  const old = await collect(mockRequest([row("Engine")]), null, true, now);
+  delete old.repositories[0].languagesComplete;
+  const calls = [];
+  const updated = await collect(mockRequest([row("Engine")], { calls }), old, false, "2026-12-20T12:10:00Z");
+  assert.ok(calls.some(path => path.endsWith("/languages")));
+  assert.equal(updated.repositories[0].languagesComplete, true);
 });
