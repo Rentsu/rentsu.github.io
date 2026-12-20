@@ -1,0 +1,34 @@
+# Live public project catalog
+
+The portfolio loads public, non-archived, non-fork repositories owned by
+Rentsu. The profile README repository is excluded. Existing artwork and
+custom project links are matched using the repository name; new repositories
+automatically receive a basic source-code card.
+
+- Repository descriptions, star and fork counts, pushed dates and languages
+  are read from GitHub. Published releases, prerelease status, release-asset
+  download totals and the last push workflow run are fetched separately.
+- Source versions are read from the initial README metadata lines (version
+  headings or bold Build/version declarations). A release is not assumed
+  just because a source version exists. Tags are a fallback.
+- The client stores a snapshot for 15 minutes and reuses unchanged detail
+  data for up to six hours. The Refresh button requests a fresh snapshot.
+  The client uses no credentials. Rate-limit failures preserve saved data.
+- A scheduled workflow refreshes the public JSON snapshot every six hours,
+  or on manual dispatch. The site can read the JSON directly from the
+  public main branch so a token-authored snapshot commit need not rebuild
+  GitHub Pages. The bundled JSON is the last-resort fallback.
+- Counts that are unknown are omitted rather than reported as zero.
+- The last CI result may describe an earlier commit, not the current HEAD.
+  A source version is not necessarily a released binary.
+
+Run the data tests with Node 22 or newer:
+
+```sh
+node --test tests/github-data.test.mjs
+node scripts/sync-github.mjs
+```
+
+The sync script refuses to overwrite the snapshot on a partial API failure.
+GitHub can delay scheduled runs, and public API quotas can temporarily
+prevent live data from loading. The existing portfolio remains usable.

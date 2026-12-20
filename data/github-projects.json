@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "owner": "Rentsu",
+  "generatedAt": "2026-12-20T11:12:39.960386+00:00",
+  "partial": true,
+  "repositories": [
+    {
+      "name": "Renzy-Arcade",
+      "description": "Ten offline puzzle, strategy and arcade games.",
+      "language": "Java",
+      "stars": null,
+      "forks": null,
+      "pushedAt": null,
+      "defaultBranch": "main",
+      "sourceVersion": {
+        "version": "v1.0-alpha.1",
+        "build": null
+      },
+      "release": null,
+      "tag": null,
+      "languages": null,
+      "ci": null,
+      "detailsAt": null,
+      "detailsStale": true
+    },
+    {
+      "name": "Renzy-Software-Renderer",
+      "description": "Dependency-free C++17 CPU rasterizer with a WebAssembly viewer.",
+      "language": "C++",
+      "stars": null,
+      "forks": null,
+      "pushedAt": null,
+      "defaultBranch": "main",
+      "sourceVersion": {
+        "version": "v0.7.0",
+        "build": "007"
+      },
+      "release": null,
+      "tag": null,
+      "languages": null,
+      "ci": null,
+      "detailsAt": null,
+      "detailsStale": true
+    },
+    {
+      "name": "Renzy-DevKit",
+      "description": "An offline Android toolbox for developers.",
+      "language": "Java",
+      "stars": null,
+      "forks": null,
+      "pushedAt": null,
+      "defaultBranch": "main",
+      "sourceVersion": {
+        "version": "v0.1.1",
+        "build": "002"
+      },
+      "release": null,
+      "tag": null,
+      "languages": null,
+      "ci": null,
+      "detailsAt": null,
+      "detailsStale": true
+    },
+    {
+      "name": "rentsu.github.io",
+      "description": "Personal portfolio, project showcase and poetry archive.",
+      "language": "HTML",
+      "stars": null,
+      "forks": null,
+      "pushedAt": null,
+      "defaultBranch": "main",
+      "sourceVersion": null,
+      "release": null,
+      "tag": null,
+      "languages": null,
+      "ci": null,
+      "detailsAt": null,
+      "detailsStale": true
+    },
+    {
+      "name": "Renzy-Chess-Engine",
+      "description": "Standalone C++17 UCI chess engine targeting Android ARM64.",
+      "language": "C++",
+      "stars": null,
+      "forks": null,
+      "pushedAt": null,
+      "defaultBranch": "main",
+      "sourceVersion": {
+        "version": "v0.13.0",
+        "build": "013"
+      },
+      "release": null,
+      "tag": null,
+      "languages": null,
+      "ci": null,
+      "detailsAt": null,
+      "detailsStale": true
+    }
+  ]
+}
