@@ -11,8 +11,10 @@ automatically receive a basic source-code card.
 - Source versions are read from the initial README metadata lines (version
   headings or bold Build/version declarations). A release is not assumed
   just because a source version exists. Tags are a fallback.
-- The client stores a snapshot for 15 minutes and reuses unchanged detail
-  data for up to six hours. The Refresh button requests a fresh snapshot.
+- The client stores a snapshot and last check time in localStorage for 30
+  minutes, including failed checks, and reuses unchanged detail data for up
+  to six hours. Automatic checks run only when the page is visible and the
+  cache expires. The Refresh button explicitly requests a fresh snapshot.
   The client uses no credentials. Rate-limit failures preserve saved data.
 - A scheduled workflow refreshes the public JSON snapshot every six hours,
   or on manual dispatch. The site can read the JSON directly from the
