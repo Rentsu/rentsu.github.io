@@ -88,7 +88,9 @@ assert.deepEqual(cssIds, Object.keys(themes));
 checks++;
 for (const file of ["../index.html", "../Renzy-Arcade/index.html"]) {
   const html = fs.readFileSync(path.join(__dirname, file), "utf8");
-  const ids = [...html.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]);
+  const picker = html.match(/<select\b[^>]*\bdata-theme-picker\b[^>]*>([\s\S]*?)<\/select>/);
+  assert.ok(picker, "Missing theme picker in " + file);
+  const ids = [...picker[1].matchAll(/<option value="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(ids, Object.keys(themes));
   checks++;
 }

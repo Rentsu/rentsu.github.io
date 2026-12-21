@@ -36,3 +36,13 @@ node scripts/sync-github.mjs
 The sync script refuses to overwrite the snapshot on a partial API failure.
 GitHub can delay scheduled runs, and public API quotas can temporarily
 prevent live data from loading. The existing portfolio remains usable.
+
+## Interactive catalog
+
+Search matches project name, description and technology tags. Filter by technology
+and sort by featured order, recent pushes, stars or name without issuing
+new API requests. Unknown dates and stars sort last. Filters stay active as
+the automatic 10-minute cache updates. Curated fallback cards remain visible
+if GitHub is unavailable; the controls progressively enhance the existing page.
+The shared nine theme palettes remain unchanged. Motion respects reduced-motion
+preferences and same-origin page transitions are progressive enhancements.

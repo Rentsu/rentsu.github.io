@@ -1,5 +1,7 @@
 import { collect, makeRequester, newestSnapshot, repoUrl, repositoryLanguages, validSnapshot } from "./github-data.mjs";
 
+import { initPortfolio, initNavigation } from "./portfolio-ui.mjs";
+
 const CACHE_KEY = "rentsu.github-projects.v1";
 const LIVE_TTL = 10 * 60 * 1000;
 const SNAPSHOT_URL = "./data/github-projects.json";
@@ -11,6 +13,9 @@ const status = document.querySelector("#github-sync-status");
 const summary = document.querySelector("#github-summary");
 const languageList = document.querySelector("#github-languages");
 const languageStatus = document.querySelector("#github-languages-status");
+
+const updatePortfolio = initPortfolio(grid);
+initNavigation();
 
 let current = null;
 let running = false;
@@ -173,13 +178,17 @@ function renderLanguages(repositories) {
 function render(snapshot, source) {
   if (!validSnapshot(snapshot)) return;
   current = snapshot;
-  grid.querySelectorAll(".github-generated").forEach(node => node.remove());
+  // Reuse generated cards across refreshes to retain UI identity and focus.
   grid.querySelectorAll(".github-language").forEach(node => node.remove());
   const byName = new Map(snapshot.repositories.map(repo => [repo.name.toLowerCase(), repo]));
   for (const li of grid.querySelectorAll("[data-repository]")) {
     const key = li.dataset.repository.toLowerCase();
     const repo = byName.get(key);
     // Both live and previously saved public catalogs omit excluded projects.
+    if (!repo && li.classList.contains("github-generated")) {
+      li.remove();
+      continue;
+    }
     li.hidden = !repo;
     if (repo) {
       updateCard(li, repo);
@@ -193,6 +202,7 @@ function render(snapshot, source) {
   }
   const repos = snapshot.repositories;
   renderLanguages(repos);
+  updatePortfolio(snapshot);
   const fields = [repos.length + (repos.length === 1 ? " public project" : " public projects")];
   if (repos.every(repo => number(repo.stars))) fields.push(repos.reduce((sum, repo) => sum + repo.stars, 0).toLocaleString() + " stars");
   if (repos.every(repo => number(repo.forks))) fields.push(repos.reduce((sum, repo) => sum + repo.forks, 0).toLocaleString() + " forks");

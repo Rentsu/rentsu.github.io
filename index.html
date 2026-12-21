@@ -9,10 +9,10 @@
       content="Rentsu, a student developer building Android, C++ and web projects."
     >
     <script src="theme.js?v=2"></script>
-    <link rel="stylesheet" href="themes.css?v=2">
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="themes.css?v=3">
+    <link rel="stylesheet" href="style.css?v=11">
     <link rel="stylesheet" href="poetry/archive.css?v=1">
-    <script type="module" src="github-live.mjs?v=1"></script>
+    <script type="module" src="github-live.mjs?v=2"></script>
     <title>Rentsu — Development Portfolio</title>
   </head>
   <body>
@@ -77,6 +77,26 @@
             <p id="github-sync-status" role="status">Project information updates from GitHub.</p>
           </div>
         </div>
+        <div class="project-tools" id="project-tools" hidden>
+          <label class="project-search">
+            <span>Search projects</span>
+            <input id="project-search" type="search" placeholder="Name, technology or keyword" autocomplete="off">
+          </label>
+          <label>
+            <span>Technology</span>
+            <select id="project-language"><option value="">All technologies</option></select>
+          </label>
+          <label>
+            <span>Sort by</span>
+            <select id="project-sort">
+              <option value="featured">Featured</option>
+              <option value="recent">Recently updated</option>
+              <option value="stars">Most stars</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+        </div>
+        <p id="project-results" class="project-results" role="status" hidden></p>
         <ul class="project-grid" aria-label="Project list" id="github-projects">
           <li data-repository="Renzy-Arcade">
             <article class="project-card">
@@ -337,6 +357,10 @@
             </article>
           </li>
         </ul>
+        <div class="project-empty" id="project-empty" hidden>
+          <p>No projects match your filters.</p>
+          <button id="project-clear" type="button" class="button secondary">Clear filters</button>
+        </div>
       </section>
 
       <section class="skills-section" id="skills" aria-labelledby="skills-title">
