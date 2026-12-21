@@ -1,22 +1,123 @@
 {
   "schema": 1,
   "owner": "Rentsu",
-  "generatedAt": "2026-12-21T05:57:45.183Z",
+  "generatedAt": "2026-12-21T15:53:09.095Z",
   "partial": false,
   "repositories": [
+    {
+      "name": "RenzyMonitor",
+      "description": "Lightweight local service health and metrics monitor.",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-21T13:56:28Z",
+      "defaultBranch": "main",
+      "sourceVersion": null,
+      "release": null,
+      "tag": null,
+      "languages": [
+        "Python"
+      ],
+      "languagesComplete": true,
+      "ci": {
+        "status": "success",
+        "url": "https://github.com/Rentsu/RenzyMonitor/actions/runs/50816260138",
+        "updatedAt": "2026-12-21T13:56:43Z"
+      },
+      "detailsAt": "2026-12-21T15:53:09.095Z",
+      "detailsStale": false
+    },
+    {
+      "name": "RenzyCache",
+      "description": "Lightweight C++17 cache with TTL, persistence, and a local TCP protocol.",
+      "language": "C++",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-21T13:56:26Z",
+      "defaultBranch": "main",
+      "sourceVersion": null,
+      "release": null,
+      "tag": null,
+      "languages": [
+        "C++",
+        "Python",
+        "CMake"
+      ],
+      "languagesComplete": true,
+      "ci": {
+        "status": "success",
+        "url": "https://github.com/Rentsu/RenzyCache/actions/runs/50816255417",
+        "updatedAt": "2026-12-21T13:57:00Z"
+      },
+      "detailsAt": "2026-12-21T15:53:09.095Z",
+      "detailsStale": false
+    },
+    {
+      "name": "RenzyGateway",
+      "description": "Local C++17 API gateway with HTTPS upstreams and RenzyCache integration.",
+      "language": "C++",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-21T13:56:25Z",
+      "defaultBranch": "main",
+      "sourceVersion": null,
+      "release": null,
+      "tag": null,
+      "languages": [
+        "C++",
+        "Python",
+        "CMake"
+      ],
+      "languagesComplete": true,
+      "ci": {
+        "status": "success",
+        "url": "https://github.com/Rentsu/RenzyGateway/actions/runs/50816252697",
+        "updatedAt": "2026-12-21T13:57:01Z"
+      },
+      "detailsAt": "2026-12-21T15:53:09.095Z",
+      "detailsStale": false
+    },
+    {
+      "name": "RenzySuite",
+      "description": "Dependency-ordered launcher for the Renzy infrastructure suite.",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-21T13:56:24Z",
+      "defaultBranch": "main",
+      "sourceVersion": null,
+      "release": null,
+      "tag": null,
+      "languages": [
+        "Python"
+      ],
+      "languagesComplete": true,
+      "ci": {
+        "status": "success",
+        "url": "https://github.com/Rentsu/RenzySuite/actions/runs/50816247431",
+        "updatedAt": "2026-12-21T13:56:51Z"
+      },
+      "detailsAt": "2026-12-21T15:53:09.095Z",
+      "detailsStale": false
+    },
     {
       "name": "RenzyConnectFourEngine",
       "description": "A standalone Connect Four engine written in Rust, with bitboards, alpha-beta search, and a CLI.",
       "language": "Rust",
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-21T04:44:22Z",
+      "stars": 2,
+      "forks": 1,
+      "pushedAt": "2026-12-21T11:16:53Z",
       "defaultBranch": "main",
       "sourceVersion": {
         "version": null,
-        "build": "025"
+        "build": "030"
       },
-      "release": null,
+      "release": {
+        "tag": "v1.1.0",
+        "prerelease": false,
+        "url": "https://github.com/Rentsu/RenzyConnectFourEngine/releases/tag/v1.1.0",
+        "downloads": 1
+      },
       "tag": null,
       "languages": [
         "Rust",
@@ -27,74 +128,19 @@
       "languagesComplete": true,
       "ci": {
         "status": "success",
-        "url": "https://github.com/Rentsu/RenzyConnectFourEngine/actions/runs/50730179807",
-        "updatedAt": "2026-12-21T04:45:09Z"
+        "url": "https://github.com/Rentsu/RenzyConnectFourEngine/actions/runs/50786842353",
+        "updatedAt": "2026-12-21T11:07:23Z"
       },
-      "detailsAt": "2026-12-21T05:57:45.183Z",
-      "detailsStale": false
-    },
-    {
-      "name": "Renzy-Arcade",
-      "description": "Renzy",
-      "language": "Java",
-      "stars": 3,
-      "forks": 0,
-      "pushedAt": "2026-12-21T01:30:06Z",
-      "defaultBranch": "main",
-      "sourceVersion": {
-        "version": "v1.0-alpha.1",
-        "build": null
-      },
-      "release": {
-        "tag": "v1.0-alpha.1",
-        "prerelease": true,
-        "url": "https://github.com/Rentsu/Renzy-Arcade/releases/tag/v1.0-alpha.1",
-        "downloads": 11
-      },
-      "tag": null,
-      "languages": [
-        "Java",
-        "Python",
-        "Shell"
-      ],
-      "languagesComplete": true,
-      "ci": {
-        "status": "success",
-        "url": "https://github.com/Rentsu/Renzy-Arcade/actions/runs/50707898481",
-        "updatedAt": "2026-12-21T01:31:33Z"
-      },
-      "detailsAt": "2026-12-21T05:57:45.183Z",
-      "detailsStale": false
-    },
-    {
-      "name": "rentsu.github.io",
-      "description": "",
-      "language": "JavaScript",
-      "stars": 1,
-      "forks": 0,
-      "pushedAt": "2026-12-20T21:48:57Z",
-      "defaultBranch": "main",
-      "sourceVersion": null,
-      "release": null,
-      "tag": null,
-      "languages": [
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "Python"
-      ],
-      "languagesComplete": true,
-      "ci": null,
-      "detailsAt": "2026-12-21T05:57:45.183Z",
+      "detailsAt": "2026-12-21T15:53:09.095Z",
       "detailsStale": false
     },
     {
       "name": "Renzy-Chess-Engine",
       "description": "Standalone C++17 UCI chess engine targeting Android ARM64, with tactical search, KPK endgame intelligence, and reproducible benchmarks.",
       "language": "C++",
-      "stars": 0,
+      "stars": 2,
       "forks": 0,
-      "pushedAt": "2026-12-20T09:44:03Z",
+      "pushedAt": "2026-12-21T10:57:08Z",
       "defaultBranch": "main",
       "sourceVersion": {
         "version": "v0.13.0",
@@ -111,17 +157,72 @@
       "languagesComplete": true,
       "ci": {
         "status": "success",
-        "url": "https://github.com/Rentsu/Renzy-Chess-Engine/actions/runs/50609148304",
-        "updatedAt": "2026-12-20T09:44:46Z"
+        "url": "https://github.com/Rentsu/Renzy-Chess-Engine/actions/runs/50785268535",
+        "updatedAt": "2026-12-21T10:57:49Z"
       },
-      "detailsAt": "2026-12-21T05:57:45.183Z",
+      "detailsAt": "2026-12-21T15:53:09.095Z",
+      "detailsStale": false
+    },
+    {
+      "name": "Renzy-Arcade",
+      "description": "Renzy",
+      "language": "Java",
+      "stars": 4,
+      "forks": 0,
+      "pushedAt": "2026-12-21T10:57:07Z",
+      "defaultBranch": "main",
+      "sourceVersion": {
+        "version": "v1.0-alpha.1",
+        "build": null
+      },
+      "release": {
+        "tag": "v1.0-alpha.1",
+        "prerelease": true,
+        "url": "https://github.com/Rentsu/Renzy-Arcade/releases/tag/v1.0-alpha.1",
+        "downloads": 13
+      },
+      "tag": null,
+      "languages": [
+        "Java",
+        "Python",
+        "Shell"
+      ],
+      "languagesComplete": true,
+      "ci": {
+        "status": "success",
+        "url": "https://github.com/Rentsu/Renzy-Arcade/actions/runs/50785266057",
+        "updatedAt": "2026-12-21T10:58:32Z"
+      },
+      "detailsAt": "2026-12-21T15:53:09.095Z",
+      "detailsStale": false
+    },
+    {
+      "name": "rentsu.github.io",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 2,
+      "forks": 0,
+      "pushedAt": "2026-12-21T10:03:33Z",
+      "defaultBranch": "main",
+      "sourceVersion": null,
+      "release": null,
+      "tag": null,
+      "languages": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Python"
+      ],
+      "languagesComplete": true,
+      "ci": null,
+      "detailsAt": "2026-12-21T15:53:09.095Z",
       "detailsStale": false
     },
     {
       "name": "Renzy-Software-Renderer",
       "description": "Cross-platform CPU-based 3D software rendering engine",
       "language": "C++",
-      "stars": 0,
+      "stars": 3,
       "forks": 0,
       "pushedAt": "2026-12-19T06:05:14Z",
       "defaultBranch": "main",
@@ -145,14 +246,14 @@
         "url": "https://github.com/Rentsu/Renzy-Software-Renderer/actions/runs/50452320662",
         "updatedAt": "2026-12-19T06:05:48Z"
       },
-      "detailsAt": "2026-12-21T05:57:45.183Z",
+      "detailsAt": "2026-12-21T15:53:09.095Z",
       "detailsStale": false
     },
     {
       "name": "Renzy-DevKit",
       "description": "Offline Android developer utilities powered by Java 8+ and C++17.",
       "language": "Java",
-      "stars": 0,
+      "stars": 3,
       "forks": 0,
       "pushedAt": "2026-12-18T13:31:07Z",
       "defaultBranch": "main",
@@ -172,7 +273,7 @@
       ],
       "languagesComplete": true,
       "ci": null,
-      "detailsAt": "2026-12-21T05:57:45.183Z",
+      "detailsAt": "2026-12-21T15:53:09.095Z",
       "detailsStale": false
     }
   ]
