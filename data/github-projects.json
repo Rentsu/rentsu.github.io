@@ -1,9 +1,56 @@
 {
   "schema": 1,
   "owner": "Rentsu",
-  "generatedAt": "2026-12-25T06:36:18.082Z",
+  "generatedAt": "2026-12-26T06:20:17.182Z",
   "partial": false,
   "repositories": [
+    {
+      "name": "LibreBudget",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 1,
+      "forks": 1,
+      "pushedAt": "2026-12-25T08:04:33Z",
+      "defaultBranch": "main",
+      "sourceVersion": null,
+      "release": null,
+      "tag": null,
+      "languages": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "languagesComplete": true,
+      "ci": {
+        "status": "success",
+        "url": "https://github.com/Rentsu/LibreBudget/actions/runs/51752224452",
+        "updatedAt": "2026-12-25T08:05:00Z"
+      },
+      "detailsAt": "2026-12-26T06:20:17.182Z",
+      "detailsStale": false
+    },
+    {
+      "name": "rentsu.github.io",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 2,
+      "forks": 0,
+      "pushedAt": "2026-12-25T06:36:23Z",
+      "defaultBranch": "main",
+      "sourceVersion": null,
+      "release": null,
+      "tag": null,
+      "languages": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Python"
+      ],
+      "languagesComplete": true,
+      "ci": null,
+      "detailsAt": "2026-12-26T06:20:17.182Z",
+      "detailsStale": false
+    },
     {
       "name": "Renzy-Chess-Engine",
       "description": "Standalone C++17 UCI chess engine targeting Android ARM64, with tactical search, KPK endgame intelligence, and reproducible benchmarks.",
@@ -30,29 +77,7 @@
         "url": "https://github.com/Rentsu/Renzy-Chess-Engine/actions/runs/51717975620",
         "updatedAt": "2026-12-25T03:35:35Z"
       },
-      "detailsAt": "2026-12-25T06:36:18.082Z",
-      "detailsStale": false
-    },
-    {
-      "name": "rentsu.github.io",
-      "description": "",
-      "language": "JavaScript",
-      "stars": 2,
-      "forks": 0,
-      "pushedAt": "2026-12-24T06:29:05Z",
-      "defaultBranch": "main",
-      "sourceVersion": null,
-      "release": null,
-      "tag": null,
-      "languages": [
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "Python"
-      ],
-      "languagesComplete": true,
-      "ci": null,
-      "detailsAt": "2026-12-25T06:36:18.082Z",
+      "detailsAt": "2026-12-26T06:20:17.182Z",
       "detailsStale": false
     },
     {
@@ -85,7 +110,7 @@
         "url": "https://github.com/Rentsu/Renzy-Arcade/actions/runs/51296376912",
         "updatedAt": "2026-12-23T09:21:17Z"
       },
-      "detailsAt": "2026-12-25T06:36:18.082Z",
+      "detailsAt": "2026-12-26T06:20:17.182Z",
       "detailsStale": false
     },
     {
@@ -119,7 +144,7 @@
         "url": "https://github.com/Rentsu/RenzyConnectFourEngine/actions/runs/51282115323",
         "updatedAt": "2026-12-23T08:03:37Z"
       },
-      "detailsAt": "2026-12-25T06:36:18.082Z",
+      "detailsAt": "2026-12-26T06:20:17.182Z",
       "detailsStale": false
     },
     {
@@ -142,7 +167,7 @@
         "url": "https://github.com/Rentsu/RenzyMonitor/actions/runs/50816260138",
         "updatedAt": "2026-12-21T13:56:43Z"
       },
-      "detailsAt": "2026-12-25T06:36:18.082Z",
+      "detailsAt": "2026-12-26T06:20:17.182Z",
       "detailsStale": false
     },
     {
@@ -167,7 +192,7 @@
         "url": "https://github.com/Rentsu/RenzyCache/actions/runs/50816255417",
         "updatedAt": "2026-12-21T13:57:00Z"
       },
-      "detailsAt": "2026-12-25T06:36:18.082Z",
+      "detailsAt": "2026-12-26T06:20:17.182Z",
       "detailsStale": false
     },
     {
@@ -192,7 +217,7 @@
         "url": "https://github.com/Rentsu/RenzyGateway/actions/runs/50816252697",
         "updatedAt": "2026-12-21T13:57:01Z"
       },
-      "detailsAt": "2026-12-25T06:36:18.082Z",
+      "detailsAt": "2026-12-26T06:20:17.182Z",
       "detailsStale": false
     },
     {
@@ -215,7 +240,7 @@
         "url": "https://github.com/Rentsu/RenzySuite/actions/runs/50816247431",
         "updatedAt": "2026-12-21T13:56:51Z"
       },
-      "detailsAt": "2026-12-25T06:36:18.082Z",
+      "detailsAt": "2026-12-26T06:20:17.182Z",
       "detailsStale": false
     },
     {
@@ -246,7 +271,7 @@
         "url": "https://github.com/Rentsu/Renzy-Software-Renderer/actions/runs/50452320662",
         "updatedAt": "2026-12-19T06:05:48Z"
       },
-      "detailsAt": "2026-12-25T06:36:18.082Z",
+      "detailsAt": "2026-12-26T06:20:17.182Z",
       "detailsStale": false
     },
     {
@@ -273,7 +298,7 @@
       ],
       "languagesComplete": true,
       "ci": null,
-      "detailsAt": "2026-12-25T06:36:18.082Z",
+      "detailsAt": "2026-12-26T06:20:17.182Z",
       "detailsStale": false
     }
   ]
