@@ -1,0 +1,24 @@
+          <article class="poem-reader" id="$slug" aria-labelledby="$heading_id">
+            <!--
+              © 2026 Rentsu — All Rights Reserved.
+              Not covered by the repository MIT code license. See LICENSE Scope.
+            -->
+            <header class="poem-header">
+              <div class="poem-heading">
+                <h2 id="$heading_id">$title</h2>$meta
+              </div>
+              <button class="poem-copy" type="button" data-copy-poem disabled
+                aria-label="Copy $title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+                <span>Copy</span>
+              </button>
+            </header>
+            <div class="poem-body">
+$stanzas
+            </div>$note
+            <p class="copy-status" role="status"></p>
+          </article>

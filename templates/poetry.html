@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fil" data-default-theme="daylight" data-theme="daylight">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f9f5">
+    <meta name="description" content="A collection of original poems by Rentsu.">
+    <script src="../theme.js?v=2"></script>
+    <link rel="stylesheet" href="../themes.css?v=2">
+    <link rel="stylesheet" href="../style.css?v=7">
+    <link rel="stylesheet" href="archive.css?v=1">
+    <script type="module" src="reader.mjs?v=1"></script>
+    <title>Poetry Archive — Rentsu</title>
+  </head>
+  <body>
+    <a class="skip" href="#collection">Skip to collection</a>
+    <header class="header">
+      <div class="shell navigation">
+        <a class="brand" href="../">Rentsu<span>.</span></a>
+        <nav aria-label="Main navigation">
+          <a href="../">Home</a>
+          <a href="../#projects">Projects</a>
+          <a href="./" aria-current="page">Poetry</a>
+          <label class="theme-picker">
+            <span>Theme</span>
+            <select data-theme-picker aria-label="Color theme">
+              <option value="arcade">Arcade</option>
+              <option value="daylight" selected>Daylight</option>
+              <option value="dapithaya">Dapithaya</option>
+              <option value="lunar">Lunar</option>
+              <option value="cyber">Cyber</option>
+              <option value="horizon">Horizon</option>
+              <option value="crimson">Crimson</option>
+              <option value="volt">Volt</option>
+              <option value="pulse">Pulse</option>
+            </select>
+          </label>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell reader-main" id="collection">
+      <header class="reader-intro">
+        <a class="reader-back" href="../#poetry">← Portfolio</a>
+        <h1>Poetry Archive</h1>
+        <p>Mga orihinal na tula ni Rentsu.</p>
+      </header>
+
+      <div class="reader-layout">
+        <aside class="reader-index" aria-labelledby="collection-title">
+          <h2 id="collection-title">Mga tula</h2>
+          <nav aria-label="Mga tula sa koleksiyon">
+$links
+          </nav>
+        </aside>
+
+        <div class="reader-poems">
+$articles
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-content">
+        <span>© 2026 Rentsu. All rights reserved.</span>
+        <nav aria-label="Profile links">
+          <a href="../">Portfolio</a>
+          <a href="https://github.com/Rentsu">GitHub profile ↗</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

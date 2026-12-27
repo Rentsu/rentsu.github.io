@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en" data-default-theme="daylight" data-theme="daylight">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f9f5">
+    <meta
+      name="description"
+      content="$description"
+    >
+    <script src="theme.js?v=2"></script>
+    <link rel="stylesheet" href="themes.css?v=3">
+    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="poetry/archive.css?v=1">
+    <script type="module" src="github-live.mjs?v=2"></script>
+    <title>Rentsu — Development Portfolio</title>
+  </head>
+  <body>
+    <a class="skip" href="#projects">Skip to projects</a>
+    <header class="header">
+      <div class="shell navigation">
+        <a class="brand" href="./">Rentsu<span>.</span></a>
+        <nav aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#poetry">Poetry</a>
+          <a class="nav-github" href="https://github.com/Rentsu">GitHub ↗</a>
+          <label class="theme-picker">
+            <span>Theme</span>
+            <select data-theme-picker aria-label="Color theme">
+              <option value="arcade">Arcade</option>
+              <option value="daylight" selected>Daylight</option>
+              <option value="dapithaya">Dapithaya</option>
+              <option value="lunar">Lunar</option>
+              <option value="cyber">Cyber</option>
+              <option value="horizon">Horizon</option>
+              <option value="crimson">Crimson</option>
+              <option value="volt">Volt</option>
+              <option value="pulse">Pulse</option>
+            </select>
+          </label>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <!-- Personal profile: see content/NOTICE.txt. -->
+      <section class="intro" id="about" aria-labelledby="intro-title">
+        <div>
+          <p class="intro-label">$role</p>
+          <h1 id="intro-title">Hi, I'm<br><em>Rentsu.</em></h1>
+          <p class="personal-motto">$motto</p>
+        </div>
+        <div class="intro-info">
+          <p>
+$bio
+          </p>
+          <a class="text-link" href="https://github.com/Rentsu">
+            Find me on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="projects-section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <h2 id="projects-title">Public projects</h2>
+          <a class="section-link" href="https://github.com/Rentsu?tab=repositories">
+            All repositories ↗
+          </a>
+        </div>
+
+        <div class="project-sync">
+          <div>
+            <p id="github-summary" class="project-sync-summary"></p>
+            <p id="github-sync-status" role="status">Project information updates from GitHub.</p>
+          </div>
+        </div>
+        <div class="project-tools" id="project-tools" hidden>
+          <label class="project-search">
+            <span>Search projects</span>
+            <input id="project-search" type="search" placeholder="Name, technology or keyword" autocomplete="off">
+          </label>
+          <label>
+            <span>Technology</span>
+            <select id="project-language"><option value="">All technologies</option></select>
+          </label>
+          <label>
+            <span>Sort by</span>
+            <select id="project-sort">
+              <option value="featured">Featured</option>
+              <option value="recent">Recently updated</option>
+              <option value="stars">Most stars</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+        </div>
+        <p id="project-results" class="project-results" role="status" hidden></p>
+        <ul class="project-grid" aria-label="Project list" id="github-projects">
+          <li data-repository="Renzy-Arcade">
+            <article class="project-card">
+              <a
+                class="project-art arcade-art"
+                href="Renzy-Arcade/"
+                aria-label="Visit the Renzy Arcade website"
+              >
+                <div class="arcade-cover-grid">
+                  <img
+                    class="chess-cover"
+                    src="Renzy-Arcade/assets/chess.webp"
+                    alt=""
+                    width="800"
+                    height="400"
+                    fetchpriority="high"
+                  >
+                  <img
+                    src="Renzy-Arcade/assets/2048.webp"
+                    alt=""
+                    width="800"
+                    height="400"
+                  >
+                  <img
+                    src="Renzy-Arcade/assets/rush.webp"
+                    alt=""
+                    width="800"
+                    height="400"
+                  >
+                </div>
+              </a>
+              <div class="project-content">
+                <div class="project-heading">
+                  <img
+                    class="app-icon"
+                    src="assets/branding/renzy-arcade.webp"
+                    alt=""
+                    width="52"
+                    height="52"
+                  >
+                  <div>
+                    <h3>Renzy Arcade</h3>
+                    <p class="project-type">Android application</p>
+                  </div>
+                </div>
+                <p class="project-description">
+                  Ten offline puzzle, strategy and arcade games in one app,
+                  with achievements, game records and portable progress backups.
+                </p>
+                <ul class="tech-list" aria-label="Technologies">
+                  <li>Java</li>
+                  <li>Sketchware</li>
+                  <li>Android</li>
+                </ul>
+                <div class="project-footer">
+                  <a class="button primary" href="Renzy-Arcade/">Project website →</a>
+                  <a class="button secondary" href="Renzy-Arcade/case-study/">
+                    Case study →
+                  </a>
+                  <a class="button secondary" href="Renzy-Arcade/rab-inspector/">
+                    .rab Inspector →
+                  </a>
+                  <a class="button secondary" href="https://github.com/Rentsu/Renzy-Arcade">
+                    Source code ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+
+          <li data-repository="Renzy-Software-Renderer">
+            <article class="project-card">
+              <a
+                class="project-art renderer-art"
+                href="Renzy-Software-Renderer/native/"
+                aria-label="Launch the Renzy Software Renderer"
+              >
+                <img
+                  src="Renzy-Software-Renderer/cover.png"
+                  alt="Scene rendered by the C++ lighting engine"
+                  loading="lazy"
+                >
+              </a>
+              <div class="project-content">
+                <div class="project-heading">
+                  <div>
+                    <h3>Renzy Software Renderer</h3>
+                    <p class="project-type">Graphics engine</p>
+                  </div>
+                </div>
+                <p class="project-description">
+                  A CPU-based 3D rasterizer written in C++ from scratch.
+                  Features perspective clipping, depth testing, textures,
+                  lighting and parallel rendering.
+                </p>
+                <p class="project-status">
+                  <span aria-hidden="true"></span>
+                  Live WebAssembly demo
+                </p>
+                <ul class="tech-list" aria-label="Technologies">
+                  <li>C++17</li>
+                  <li>WebAssembly</li>
+                  <li>CMake</li>
+                  <li>Android JNI</li>
+                </ul>
+                <div class="project-footer">
+                  <a class="button primary"
+                     href="Renzy-Software-Renderer/native/">
+                    Live demo →
+                  </a>
+                  <a class="button secondary"
+                     href="Renzy-Software-Renderer/">
+                    Showcase →
+                  </a>
+                  <a class="button secondary"
+                     href="https://github.com/Rentsu/Renzy-Software-Renderer">
+                    Source code ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li data-repository="Renzy-DevKit">
+            <article class="project-card">
+              <a
+                class="project-art devkit-art"
+                href="https://github.com/Rentsu/Renzy-DevKit"
+                aria-label="View the Renzy DevKit source code"
+              >
+                <div class="devkit-preview">
+                  <div class="devkit-preview-heading">
+                    <span aria-hidden="true">&lt;/&gt;</span>
+                    Renzy DevKit
+                  </div>
+                  <div class="devkit-tools" aria-hidden="true">
+                    <span>JSON</span>
+                    <span>Base64</span>
+                    <span>Regex</span>
+                    <span>Number bases</span>
+                    <span>Text compare</span>
+                    <span>Hash</span>
+                    <span>UUID</span>
+                    <span>Color</span>
+                  </div>
+                </div>
+              </a>
+              <div class="project-content">
+                <div class="project-heading">
+                  <div>
+                    <h3>Renzy DevKit</h3>
+                    <p class="project-type">
+                      Android developer toolbox
+                    </p>
+                  </div>
+                </div>
+                <p class="project-description">
+                  Eight offline utilities for working with JSON, text,
+                  encodings, hashes, number bases and colors, powered by
+                  Java and a native C++ core.
+                </p>
+                <p class="project-status development-status">
+                  Android device verification pending
+                </p>
+                <ul class="tech-list" aria-label="Technologies">
+                  <li>Java 8</li>
+                  <li>C++17</li>
+                  <li>Android NDK</li>
+                </ul>
+                <div class="project-footer">
+                  <a class="button primary"
+                     href="https://github.com/Rentsu/Renzy-DevKit">
+                    Source code ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li data-repository="rentsu.github.io">
+            <article class="project-card">
+              <div class="project-art website-art" aria-hidden="true">
+                <div class="browser-preview">
+                  <div class="browser-bar">
+                    <span class="browser-indicators">
+                      <i></i><i></i><i></i>
+                    </span>
+                    <span class="browser-address">rentsu.github.io</span>
+                  </div>
+                  <div class="browser-page">
+                    <div class="preview-nav">Rentsu<span>.</span></div>
+                    <div class="preview-headline">
+                      Hi, I'm<br><span>Rentsu.</span>
+                    </div>
+                    <div class="preview-cards">
+                      <div class="preview-card">
+                        <img src="Renzy-Arcade/assets/chess.webp" alt="">
+                        <strong>Renzy Arcade</strong>
+                        <span>Android application</span>
+                      </div>
+                      <div class="preview-card">
+                        <div class="preview-web">&lt;/&gt;</div>
+                        <strong>Rentsu Website</strong>
+                        <span>Web development</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-content">
+                <div class="project-heading">
+                  <div>
+                    <h3>Rentsu Website</h3>
+                    <p class="project-type">Web development</p>
+                  </div>
+                </div>
+                <p class="project-description">
+                  A theme-aware GitHub Pages portfolio, project showcase
+                  and poetry archive with interactive tools.
+                </p>
+                <ul class="tech-list" aria-label="Technologies">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <div class="project-footer">
+                  <a class="button secondary" href="https://github.com/Rentsu/rentsu.github.io">
+                    Source code ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li data-repository="Renzy-Chess-Engine">
+            <article class="project-card auto-project">
+              <div class="project-content">
+                <div class="project-heading">
+                  <div>
+                    <h3>Renzy Chess Engine</h3>
+                    <p class="project-type">Chess engine</p>
+                  </div>
+                </div>
+                <p class="project-description">
+                  Standalone C++17 UCI chess engine targeting Android ARM64.
+                </p>
+                <ul class="tech-list" aria-label="Technologies">
+                  <li>C++17</li>
+                  <li>UCI</li>
+                  <li>Android ARM64</li>
+                </ul>
+                <div class="project-footer">
+                  <a class="button primary" href="https://github.com/Rentsu/Renzy-Chess-Engine">
+                    Source code ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+        <div class="project-empty" id="project-empty" hidden>
+          <p>No projects match your filters.</p>
+          <button id="project-clear" type="button" class="button secondary">Clear filters</button>
+        </div>
+      </section>
+
+      <section class="skills-section" id="skills" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <h2 id="skills-title">Tech stack</h2>
+        </div>
+        <ul class="tech-list repository-languages" id="github-languages" aria-label="Repository languages"></ul>
+        <p class="language-status" id="github-languages-status">Loading repository languages…</p>
+        <noscript>Enable JavaScript to see the languages detected in public projects.</noscript>
+        <div class="collaboration">
+          <p>$collaboration</p>
+          <a class="text-link" href="https://github.com/Rentsu">GitHub profile ↗</a>
+        </div>
+      </section>
+      <section class="poetry-section" id="poetry" aria-labelledby="poetry-title">
+        <div class="section-heading">
+          <h2 id="poetry-title">Poetry Archive</h2>
+          <a class="section-link" href="poetry/">Read collection →</a>
+        </div>
+        <ul class="poetry-grid">
+$cards
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-content">
+        <span>© 2026 Rentsu. All rights reserved.</span>
+        <nav aria-label="Profile links">
+          <a href="https://github.com/Rentsu">GitHub profile</a>
+          <a href="https://github.com/Rentsu/Rentsu">Profile README ↗</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { poemText, writePoem } from "../poetry/reader.mjs";
 
-const title = "Ang Buwan, Ang Mundo, at Ang Araw";
+const title = "Sample poem";
 const stanzas = ["Una,\nIkalawa;", "Ikatlo,\nIkaapat."];
 const expected = title + "\n\n" + stanzas.join("\n\n");
 

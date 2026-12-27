@@ -20,10 +20,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Scope: This license applies only to original software source code and associated
-technical documentation owned by Rentsu. Personal content, photographs,
-biographical text, poetry, creative writing, logos, and branding are excluded,
-even when embedded in source files. All rights reserved for such original
-excluded content. Third-party materials remain subject to their respective
-licenses and rights. Separate project licenses, where present, take precedence
-for their respective materials.
+Scope: The MIT License covers original software owned by Rentsu, including
+HTML templates, CSS, JavaScript, build scripts, tests and associated technical
+documentation. It does not cover personal content, photographs, biographical
+text, poetry, creative writing, logos or branding, even when embedded in
+source files or generated pages. All rights reserved for Rentsu's original
+excluded content. See content/NOTICE.txt and assets/branding/NOTICE.txt.
+Third-party materials and separately licensed projects retain their own terms.

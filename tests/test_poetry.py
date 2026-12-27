@@ -1,64 +1,54 @@
 """Regression checks for the published poetry markup and theme integration."""
-from pathlib import Path
+import json
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 
 from lxml import html
 
 ROOT = Path(__file__).resolve().parents[1]
-POEMS = {
-    "araw-ng-aking-buhay": (
-        "Araw ng Aking Buhay",
-        ["Isang araw ka'y ganda,\nDumating na himala,\n"
-         "Lulubog rin lang pala,\nLumisang ala-ala."],
-    ),
-    "dapithaya": (
-        "Ganda ng Isang Hiraya sa Dapithaya",
-        [
-            "Hindi dahil kulang sa biyaya,\nKundi pinili kong magparaya;\n"
-            "Ngunit makasama siya'y aking pithaya,\nSubalit batid kong ito'y isang hiraya.",
-            "Isang araw ka'y ganda,\nDumating na himala,\n"
-            "Lulubog rin lang pala,\nLumisang ala-ala.",
-            "Ngunit sa bawat dapithaya,\nLiwanag mo'y dama pa,\n"
-            "Sa pusong minsang nagdusa,\nGanda mo'y di kukupas pa.",
-        ],
-    ),
-    "ang-buwan-ang-mundo-at-ang-araw": (
-        "Ang Buwan, Ang Mundo, at Ang Araw",
-        [
-            "Ako ang buwang umiikot sa mundo,\nSiya ang mundong sa araw nakatuon;\n"
-            "Ngunit gaya ng buwang lumalayo,\nLalayo rin ako sa paglipas ng panahon.",
-            "At darating din ang araw,\nNa ang dating buwa'y hindi na matatanaw;\n"
-            "Hindi dahil nawala ang kanyang kinang,\nKundi natuto na siyang lumisan.",
-        ],
-    ),
-}
+POETRY = ROOT / "content/poetry"
+NOTICE = "Not covered by the repository MIT code license. See LICENSE Scope."
 
 
 class PoetryArchive(unittest.TestCase):
-    def test_portfolio_links(self):
-        home = html.parse(str(ROOT / "index.html"))
-        sections = home.xpath('//*[@id="poetry"]')
-        self.assertEqual(len(sections), 1, "Portfolio must list Poetry Archive")
-        for slug, (title, _) in POEMS.items():
-            links = sections[0].xpath(f'.//a[@href="poetry/#{slug}"]')
-            self.assertEqual(len(links), 1)
-            self.assertIn(title, links[0].text_content())
+    def test_generated_pages_are_current(self):
+        subprocess.run(
+            [sys.executable, str(ROOT / "scripts/render-content.py"), "--check"],
+            check=True,
+        )
 
-    def test_exact_poems(self):
-        archive = ROOT / "poetry/index.html"
-        self.assertTrue(archive.is_file(), "Reader page must exist")
-        page = html.parse(str(archive))
-        for slug, (title, stanzas) in POEMS.items():
+    def test_poems_and_portfolio_links(self):
+        home = html.parse(str(ROOT / "index.html"))
+        archive = html.parse(str(ROOT / "poetry/index.html"))
+        entries = json.loads((POETRY / "index.json").read_text(encoding="utf-8"))
+        slugs = [entry["slug"] for entry in entries]
+        self.assertEqual(len(slugs), len(set(slugs)))
+        self.assertEqual(set(slugs), {path.stem for path in POETRY.glob("*.md")})
+        self.assertEqual(archive.xpath("//article/@id"), slugs)
+        for slug in slugs:
             with self.subTest(poem=slug):
-                reader = page.xpath(f'//article[@id="{slug}"]')[0]
-                self.assertEqual(reader.xpath('./header//h2')[0].text_content(), title)
+                source = (POETRY / f"{slug}.md").read_text(encoding="utf-8")
+                header, heading, *stanzas = source.rstrip("\n").split("\n\n")
+                self.assertIn(NOTICE, header)
+                self.assertTrue(heading.startswith("# "))
+                title = heading[2:]
+                reader = archive.xpath(f'//article[@id="{slug}"]')[0]
+                self.assertIn(NOTICE, "".join(c.text for c in reader.xpath("./comment()")))
+                self.assertEqual(reader.xpath("./header//h2")[0].text_content(), title)
+                self.assertEqual(reader.xpath(".//pre/text()"), stanzas)
+                self.assertEqual(len(reader.xpath(".//button[@data-copy-poem]")), 1)
                 self.assertEqual(
-                    [p.text_content() for p in reader.xpath('.//pre[@class="poem-stanza"]')],
-                    stanzas,
+                    archive.xpath(f'//aside//a[@href="#{slug}"]/text()'), [title]
                 )
-                self.assertEqual(len(reader.xpath('.//button[@data-copy-poem]')), 1)
-        self.assertIn("Grade 10 / 4th Year High School", page.getroot().text_content())
-        self.assertIn('"Dapithaya" = Dapithapon + Pithaya', page.getroot().text_content())
+                links = home.xpath(f'//*[@id="poetry"]//a[@href="poetry/#{slug}"]')
+                self.assertEqual(len(links), 1)
+                self.assertIn(title, links[0].text_content())
+                self.assertEqual(
+                    links[0].xpath('.//span[@class="poetry-card-excerpt"]/text()'),
+                    [stanzas[0].splitlines()[0]],
+                )
 
     def test_shared_appearance(self):
         archive = ROOT / "poetry/index.html"
