@@ -1,5 +1,5 @@
 <!--
-© 2026 Rentsu — All Rights Reserved.
+© 2026-2027 Rentsu — All Rights Reserved.
 Not covered by the repository MIT code license. See LICENSE Scope.
 -->
 
